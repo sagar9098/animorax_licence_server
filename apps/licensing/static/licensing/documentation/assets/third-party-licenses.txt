@@ -1,0 +1,386 @@
+THIRD-PARTY NOTICES — Premium Ecommerce / AnimoraX
+
+Original application code is covered by LICENSE.txt. Dependencies keep their own licences.
+Versions below reflect the installed build/inspection environment; the lockfile and Python
+requirements govern installation. Original notice text is copied where available under
+documentation/assets/licenses/. No node_modules, virtualenv or Docker binaries are bundled.
+
+RUNTIME SERVICES (downloaded separately by Docker):
+MySQL Community Server/client: https://www.mysql.com/about/legal/licensing/
+Redis: https://redis.io/legal/licenses/
+Nginx: https://nginx.org/LICENSE
+ClamAV: https://www.clamav.net/documents/copyright-and-license-information
+Python: https://docs.python.org/3/license.html
+Node.js: https://github.com/nodejs/node/blob/main/LICENSE
+
+MEDIA:
+Original code-native sample illustrations and generated product artwork are included.
+Unverified stock-preview product photographs were replaced in this buyer package.
+Five homepage photographs use Pexels imagery; filenames, authors and source links:
+frontend/public/images/home/SOURCES.md — https://www.pexels.com/license/
+The logo and editorial hero are author-supplied/generated branding assets.
+No endorsement by depicted brands, people or third-party providers is implied.
+
+DEPENDENCY INVENTORY:
+JavaScript | @firebase/ai | 2.16.0 | Apache-2.0
+JavaScript | @firebase/analytics | 0.10.25 | Apache-2.0
+JavaScript | @firebase/analytics-compat | 0.2.31 | Apache-2.0
+JavaScript | @firebase/analytics-types | 0.8.5 | Apache-2.0
+JavaScript | @firebase/app | 0.16.2 | Apache-2.0
+JavaScript | @firebase/app-check | 0.13.1 | Apache-2.0
+JavaScript | @firebase/app-check-compat | 0.4.7 | Apache-2.0
+JavaScript | @firebase/app-check-interop-types | 0.3.5 | Apache-2.0
+JavaScript | @firebase/app-check-types | 0.5.5 | Apache-2.0
+JavaScript | @firebase/app-compat | 0.5.18 | Apache-2.0
+JavaScript | @firebase/app-types | 0.9.6 | Apache-2.0
+JavaScript | @firebase/auth | 1.13.6 | Apache-2.0
+JavaScript | @firebase/auth | 1.13.6 | Apache-2.0
+JavaScript | @firebase/auth-compat | 0.6.11 | Apache-2.0
+JavaScript | @firebase/auth-interop-types | 0.2.6 | Apache-2.0
+JavaScript | @firebase/auth-types | 0.13.2 | Apache-2.0
+JavaScript | @firebase/component | 0.7.5 | Apache-2.0
+JavaScript | @firebase/data-connect | 0.7.4 | Apache-2.0
+JavaScript | @firebase/database | 1.1.5 | Apache-2.0
+JavaScript | @firebase/database-compat | 2.1.7 | Apache-2.0
+JavaScript | @firebase/database-types | 1.0.22 | Apache-2.0
+JavaScript | @firebase/firestore | 4.17.2 | Apache-2.0
+JavaScript | @firebase/firestore-compat | 0.4.14 | Apache-2.0
+JavaScript | @firebase/firestore-types | 3.0.5 | Apache-2.0
+JavaScript | @firebase/functions | 0.14.0 | Apache-2.0
+JavaScript | @firebase/functions-compat | 0.5.0 | Apache-2.0
+JavaScript | @firebase/functions-types | 0.6.5 | Apache-2.0
+JavaScript | @firebase/installations | 0.6.24 | Apache-2.0
+JavaScript | @firebase/installations-compat | 0.2.24 | Apache-2.0
+JavaScript | @firebase/installations-types | 0.5.5 | Apache-2.0
+JavaScript | @firebase/logger | 0.5.2 | Apache-2.0
+JavaScript | @firebase/messaging | 0.13.3 | Apache-2.0
+JavaScript | @firebase/messaging-compat | 0.2.30 | Apache-2.0
+JavaScript | @firebase/messaging-interop-types | 0.2.6 | Apache-2.0
+JavaScript | @firebase/performance | 0.7.14 | Apache-2.0
+JavaScript | @firebase/performance-compat | 0.2.27 | Apache-2.0
+JavaScript | @firebase/performance-types | 0.2.5 | Apache-2.0
+JavaScript | @firebase/remote-config | 0.9.2 | Apache-2.0
+JavaScript | @firebase/remote-config-compat | 0.2.29 | Apache-2.0
+JavaScript | @firebase/remote-config-types | 0.5.2 | Apache-2.0
+JavaScript | @firebase/storage | 0.14.5 | Apache-2.0
+JavaScript | @firebase/storage-compat | 0.4.5 | Apache-2.0
+JavaScript | @firebase/storage-types | 0.8.5 | Apache-2.0
+JavaScript | @firebase/util | 1.15.3 | Apache-2.0
+JavaScript | @firebase/webchannel-wrapper | 1.0.7 | Apache-2.0
+JavaScript | @grpc/grpc-js | 1.14.7 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/-grpc-grpc-js-1.14.7/LICENSE
+JavaScript | @grpc/proto-loader | 0.8.1 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/-grpc-proto-loader-0.8.1/LICENSE
+JavaScript | @grpc/proto-loader | 0.7.15 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/-grpc-proto-loader-0.7.15/LICENSE
+JavaScript | @gsap/react | 2.1.2 | SEE LICENSE AT https://gsap.com/standard-license
+JavaScript | @hookform/resolvers | 5.5.7 | MIT
+  Notice: documentation/assets/licenses/javascript/-hookform-resolvers-5.5.7/LICENSE
+JavaScript | @img/colour | 1.1.0 | MIT
+  Notice: documentation/assets/licenses/javascript/-img-colour-1.1.0/LICENSE.md
+JavaScript | @img/sharp-win32-x64 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later
+  Notice: documentation/assets/licenses/javascript/-img-sharp-win32-x64-0.35.6/LICENSE
+JavaScript | @js-sdsl/ordered-map | 4.4.2 | MIT
+  Notice: documentation/assets/licenses/javascript/-js-sdsl-ordered-map-4.4.2/LICENSE
+JavaScript | @next/env | 16.5.0 | MIT
+  Notice: documentation/assets/licenses/javascript/-next-env-16.5.0/license.md
+JavaScript | @next/safe-image-optimization | 0.0.5 | MIT
+  Notice: documentation/assets/licenses/javascript/-next-safe-image-optimization-0.0.5/license.md
+JavaScript | @next/safe-image-optimization-win32-x64-msvc | 0.0.5 | MIT
+  Notice: documentation/assets/licenses/javascript/-next-safe-image-optimization-win32-x64-msvc-0.0.5/license.md
+JavaScript | @next/swc-win32-x64-msvc | 16.5.0 | MIT
+  Notice: documentation/assets/licenses/javascript/-next-swc-win32-x64-msvc-16.5.0/license.md
+JavaScript | @playwright/test | 1.62.1 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/-playwright-test-1.62.1/LICENSE
+  Notice: documentation/assets/licenses/javascript/-playwright-test-1.62.1/NOTICE
+JavaScript | @protobufjs/aspromise | 1.1.2 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-aspromise-1.1.2/LICENSE
+JavaScript | @protobufjs/base64 | 1.1.2 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-base64-1.1.2/LICENSE
+JavaScript | @protobufjs/codegen | 2.0.5 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-codegen-2.0.5/LICENSE
+JavaScript | @protobufjs/eventemitter | 1.1.1 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-eventemitter-1.1.1/LICENSE
+JavaScript | @protobufjs/fetch | 1.1.1 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-fetch-1.1.1/LICENSE
+JavaScript | @protobufjs/float | 1.0.2 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-float-1.0.2/LICENSE
+JavaScript | @protobufjs/path | 1.1.2 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-path-1.1.2/LICENSE
+JavaScript | @protobufjs/pool | 1.1.0 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-pool-1.1.0/LICENSE
+JavaScript | @protobufjs/utf8 | 1.1.2 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/-protobufjs-utf8-1.1.2/LICENSE
+JavaScript | @standard-schema/spec | 1.1.0 | MIT
+  Notice: documentation/assets/licenses/javascript/-standard-schema-spec-1.1.0/LICENSE
+JavaScript | @standard-schema/utils | 0.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/-standard-schema-utils-0.3.0/LICENSE
+JavaScript | @swc/helpers | 0.5.24 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/-swc-helpers-0.5.24/LICENSE
+JavaScript | @tanstack/query-core | 5.101.4 | MIT
+  Notice: documentation/assets/licenses/javascript/-tanstack-query-core-5.101.4/LICENSE
+JavaScript | @tanstack/react-query | 5.101.4 | MIT
+  Notice: documentation/assets/licenses/javascript/-tanstack-react-query-5.101.4/LICENSE
+JavaScript | @types/node | 26.1.2 | MIT
+  Notice: documentation/assets/licenses/javascript/-types-node-26.1.2/LICENSE
+JavaScript | @types/react | 19.2.18 | MIT
+  Notice: documentation/assets/licenses/javascript/-types-react-19.2.18/LICENSE
+JavaScript | agent-base | 6.0.2 | MIT
+JavaScript | ansi-regex | 5.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/ansi-regex-5.0.1/license
+JavaScript | ansi-styles | 4.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/ansi-styles-4.3.0/license
+JavaScript | asynckit | 0.4.0 | MIT
+  Notice: documentation/assets/licenses/javascript/asynckit-0.4.0/LICENSE
+JavaScript | axios | 1.22.0 | MIT
+  Notice: documentation/assets/licenses/javascript/axios-1.22.0/LICENSE
+JavaScript | baseline-browser-mapping | 2.11.9 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/baseline-browser-mapping-2.11.9/LICENSE.txt
+JavaScript | call-bind-apply-helpers | 1.0.2 | MIT
+  Notice: documentation/assets/licenses/javascript/call-bind-apply-helpers-1.0.2/LICENSE
+JavaScript | caniuse-lite | 1.0.30001806 | CC-BY-4.0
+  Notice: documentation/assets/licenses/javascript/caniuse-lite-1.0.30001806/LICENSE
+JavaScript | client-only | 0.0.1 | MIT
+JavaScript | cliui | 8.0.1 | ISC
+  Notice: documentation/assets/licenses/javascript/cliui-8.0.1/LICENSE.txt
+JavaScript | color-convert | 2.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/color-convert-2.0.1/LICENSE
+JavaScript | color-name | 1.1.4 | MIT
+  Notice: documentation/assets/licenses/javascript/color-name-1.1.4/LICENSE
+JavaScript | combined-stream | 1.0.8 | MIT
+  Notice: documentation/assets/licenses/javascript/combined-stream-1.0.8/License
+JavaScript | csstype | 3.2.3 | MIT
+  Notice: documentation/assets/licenses/javascript/csstype-3.2.3/LICENSE
+JavaScript | debug | 4.4.3 | MIT
+  Notice: documentation/assets/licenses/javascript/debug-4.4.3/LICENSE
+JavaScript | delayed-stream | 1.0.0 | MIT
+  Notice: documentation/assets/licenses/javascript/delayed-stream-1.0.0/License
+JavaScript | detect-libc | 2.1.2 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/detect-libc-2.1.2/LICENSE
+JavaScript | dunder-proto | 1.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/dunder-proto-1.0.1/LICENSE
+JavaScript | emoji-regex | 8.0.0 | MIT
+  Notice: documentation/assets/licenses/javascript/emoji-regex-8.0.0/LICENSE-MIT.txt
+JavaScript | es-define-property | 1.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/es-define-property-1.0.1/LICENSE
+JavaScript | es-errors | 1.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/es-errors-1.3.0/LICENSE
+JavaScript | es-object-atoms | 1.1.2 | MIT
+  Notice: documentation/assets/licenses/javascript/es-object-atoms-1.1.2/LICENSE
+JavaScript | es-set-tostringtag | 2.1.0 | MIT
+  Notice: documentation/assets/licenses/javascript/es-set-tostringtag-2.1.0/LICENSE
+JavaScript | escalade | 3.2.0 | MIT
+  Notice: documentation/assets/licenses/javascript/escalade-3.2.0/license
+JavaScript | faye-websocket | 0.11.4 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/faye-websocket-0.11.4/LICENSE.md
+JavaScript | firebase | 12.19.0 | Apache-2.0
+JavaScript | follow-redirects | 1.16.3 | MIT
+  Notice: documentation/assets/licenses/javascript/follow-redirects-1.16.3/LICENSE
+JavaScript | form-data | 4.0.6 | MIT
+  Notice: documentation/assets/licenses/javascript/form-data-4.0.6/License
+JavaScript | framer-motion | 12.43.0 | MIT
+  Notice: documentation/assets/licenses/javascript/framer-motion-12.43.0/LICENSE.md
+JavaScript | function-bind | 1.1.2 | MIT
+  Notice: documentation/assets/licenses/javascript/function-bind-1.1.2/LICENSE
+JavaScript | get-caller-file | 2.0.5 | ISC
+  Notice: documentation/assets/licenses/javascript/get-caller-file-2.0.5/LICENSE.md
+JavaScript | get-intrinsic | 1.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/get-intrinsic-1.3.0/LICENSE
+JavaScript | get-proto | 1.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/get-proto-1.0.1/LICENSE
+JavaScript | gopd | 1.2.0 | MIT
+  Notice: documentation/assets/licenses/javascript/gopd-1.2.0/LICENSE
+JavaScript | gsap | 3.15.0 | Standard 'no charge' license: https://gsap.com/standard-license.
+JavaScript | has-symbols | 1.1.0 | MIT
+  Notice: documentation/assets/licenses/javascript/has-symbols-1.1.0/LICENSE
+JavaScript | has-tostringtag | 1.0.2 | MIT
+  Notice: documentation/assets/licenses/javascript/has-tostringtag-1.0.2/LICENSE
+JavaScript | hasown | 2.0.4 | MIT
+  Notice: documentation/assets/licenses/javascript/hasown-2.0.4/LICENSE
+JavaScript | http-parser-js | 0.5.10 | MIT
+  Notice: documentation/assets/licenses/javascript/http-parser-js-0.5.10/LICENSE.md
+JavaScript | https-proxy-agent | 5.0.1 | MIT
+JavaScript | idb | 7.1.1 | ISC
+  Notice: documentation/assets/licenses/javascript/idb-7.1.1/LICENSE
+JavaScript | is-fullwidth-code-point | 3.0.0 | MIT
+  Notice: documentation/assets/licenses/javascript/is-fullwidth-code-point-3.0.0/license
+JavaScript | lodash.camelcase | 4.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/lodash.camelcase-4.3.0/LICENSE
+JavaScript | long | 5.3.2 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/long-5.3.2/LICENSE
+JavaScript | lucide-react | 1.82.0 | ISC
+  Notice: documentation/assets/licenses/javascript/lucide-react-1.82.0/LICENSE
+JavaScript | math-intrinsics | 1.1.0 | MIT
+  Notice: documentation/assets/licenses/javascript/math-intrinsics-1.1.0/LICENSE
+JavaScript | mime-db | 1.52.0 | MIT
+  Notice: documentation/assets/licenses/javascript/mime-db-1.52.0/LICENSE
+JavaScript | mime-types | 2.1.35 | MIT
+  Notice: documentation/assets/licenses/javascript/mime-types-2.1.35/LICENSE
+JavaScript | motion-dom | 12.43.0 | MIT
+  Notice: documentation/assets/licenses/javascript/motion-dom-12.43.0/LICENSE.md
+JavaScript | motion-utils | 12.39.0 | MIT
+  Notice: documentation/assets/licenses/javascript/motion-utils-12.39.0/LICENSE.md
+JavaScript | ms | 2.1.3 | MIT
+  Notice: documentation/assets/licenses/javascript/ms-2.1.3/license.md
+JavaScript | nanoid | 3.3.20 | MIT
+  Notice: documentation/assets/licenses/javascript/nanoid-3.3.20/LICENSE
+JavaScript | next | 16.5.0 | MIT
+  Notice: documentation/assets/licenses/javascript/next-16.5.0/license.md
+JavaScript | picocolors | 1.1.1 | ISC
+  Notice: documentation/assets/licenses/javascript/picocolors-1.1.1/LICENSE
+JavaScript | playwright | 1.62.1 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/playwright-1.62.1/LICENSE
+  Notice: documentation/assets/licenses/javascript/playwright-1.62.1/NOTICE
+JavaScript | playwright-core | 1.62.1 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/playwright-core-1.62.1/LICENSE
+  Notice: documentation/assets/licenses/javascript/playwright-core-1.62.1/NOTICE
+JavaScript | postcss | 8.5.34 | MIT
+  Notice: documentation/assets/licenses/javascript/postcss-8.5.34/LICENSE
+JavaScript | protobufjs | 7.6.6 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/protobufjs-7.6.6/LICENSE
+JavaScript | re2js | 2.10.0 | MIT
+  Notice: documentation/assets/licenses/javascript/re2js-2.10.0/LICENSE
+JavaScript | react | 19.2.8 | MIT
+  Notice: documentation/assets/licenses/javascript/react-19.2.8/LICENSE
+JavaScript | react-dom | 19.2.8 | MIT
+  Notice: documentation/assets/licenses/javascript/react-dom-19.2.8/LICENSE
+JavaScript | react-hook-form | 7.84.0 | MIT
+  Notice: documentation/assets/licenses/javascript/react-hook-form-7.84.0/LICENSE
+JavaScript | require-directory | 2.1.1 | MIT
+  Notice: documentation/assets/licenses/javascript/require-directory-2.1.1/LICENSE
+JavaScript | safe-buffer | 5.2.1 | MIT
+  Notice: documentation/assets/licenses/javascript/safe-buffer-5.2.1/LICENSE
+JavaScript | scheduler | 0.27.0 | MIT
+  Notice: documentation/assets/licenses/javascript/scheduler-0.27.0/LICENSE
+JavaScript | semver | 7.8.6 | ISC
+  Notice: documentation/assets/licenses/javascript/semver-7.8.6/LICENSE
+JavaScript | sharp | 0.35.6 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/sharp-0.35.6/LICENSE
+JavaScript | source-map-js | 1.3.0 | BSD-3-Clause
+  Notice: documentation/assets/licenses/javascript/source-map-js-1.3.0/LICENSE
+JavaScript | string-width | 4.2.3 | MIT
+  Notice: documentation/assets/licenses/javascript/string-width-4.2.3/license
+JavaScript | strip-ansi | 6.0.1 | MIT
+  Notice: documentation/assets/licenses/javascript/strip-ansi-6.0.1/license
+JavaScript | styled-jsx | 5.1.6 | MIT
+  Notice: documentation/assets/licenses/javascript/styled-jsx-5.1.6/license.md
+JavaScript | tslib | 2.8.1 | 0BSD
+  Notice: documentation/assets/licenses/javascript/tslib-2.8.1/LICENSE.txt
+JavaScript | undici-types | 8.3.0 | MIT
+  Notice: documentation/assets/licenses/javascript/undici-types-8.3.0/LICENSE
+JavaScript | web-vitals | 4.2.4 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/web-vitals-4.2.4/LICENSE
+JavaScript | websocket-driver | 0.8.2 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/websocket-driver-0.8.2/LICENSE.md
+JavaScript | websocket-extensions | 0.3.0 | Apache-2.0
+  Notice: documentation/assets/licenses/javascript/websocket-extensions-0.3.0/LICENSE.md
+JavaScript | wrap-ansi | 7.0.0 | MIT
+  Notice: documentation/assets/licenses/javascript/wrap-ansi-7.0.0/license
+JavaScript | y18n | 5.0.8 | ISC
+  Notice: documentation/assets/licenses/javascript/y18n-5.0.8/LICENSE
+JavaScript | yargs | 17.7.3 | MIT
+  Notice: documentation/assets/licenses/javascript/yargs-17.7.3/LICENSE
+JavaScript | yargs-parser | 21.1.1 | ISC
+  Notice: documentation/assets/licenses/javascript/yargs-parser-21.1.1/LICENSE.txt
+JavaScript | zod | 4.6.7 | MIT
+  Notice: documentation/assets/licenses/javascript/zod-4.6.7/LICENSE
+JavaScript | zustand | 5.0.14 | MIT
+  Notice: documentation/assets/licenses/javascript/zustand-5.0.14/LICENSE
+Python | asgiref | 3.13.0 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/asgiref-3.13.0/licenses/LICENSE
+Python | attrs | 26.1.0 | MIT
+  Notice: documentation/assets/licenses/python/attrs-26.1.0/licenses/LICENSE
+Python | boto3 | 1.44.18 | Apache-2.0
+  Notice: documentation/assets/licenses/python/boto3-1.44.18/LICENSE
+  Notice: documentation/assets/licenses/python/boto3-1.44.18/NOTICE
+Python | botocore | 1.44.18 | Apache-2.0
+  Notice: documentation/assets/licenses/python/botocore-1.44.18/LICENSE.txt
+  Notice: documentation/assets/licenses/python/botocore-1.44.18/NOTICE
+Python | certifi | 2026.10.23 | MPL-2.0
+  Notice: documentation/assets/licenses/python/certifi-2026.10.23/licenses/LICENSE
+Python | cffi | 2.1.1 | MIT-0
+  Notice: documentation/assets/licenses/python/cffi-2.1.1/licenses/LICENSE
+Python | cloudinary | 1.47.0 | MIT License (full text in notices)
+  Notice: documentation/assets/licenses/python/cloudinary-1.47.0/LICENSE
+Python | cryptography | 51.0.0 | Apache-2.0 OR BSD-3-Clause
+  Notice: documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE
+  Notice: documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE.APACHE
+  Notice: documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE.BSD
+Python | defusedxml | 0.7.1 | PSFL
+  Notice: documentation/assets/licenses/python/defusedxml-0.7.1/LICENSE
+Python | Django | 5.2.20 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/Django-5.2.20/licenses/AUTHORS
+  Notice: documentation/assets/licenses/python/Django-5.2.20/licenses/LICENSE
+  Notice: documentation/assets/licenses/python/Django-5.2.20/licenses/LICENSE.python
+Python | django-filter | 25.2 | BSD License
+  Notice: documentation/assets/licenses/python/django-filter-25.2/LICENSE
+Python | django-redis | 5.4.0 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/django-redis-5.4.0/LICENSE
+Python | djangorestframework | 3.18.3 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/djangorestframework-3.18.3/licenses/LICENSE.md
+Python | djangorestframework_simplejwt | 5.5.1 | MIT
+  Notice: documentation/assets/licenses/python/djangorestframework_simplejwt-5.5.1/licenses/LICENSE.txt
+Python | drf-spectacular | 0.30.0 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/drf-spectacular-0.30.0/licenses/LICENSE
+Python | et_xmlfile | 2.0.0 | MIT
+  Notice: documentation/assets/licenses/python/et_xmlfile-2.0.0/LICENCE.python
+  Notice: documentation/assets/licenses/python/et_xmlfile-2.0.0/LICENCE.rst
+Python | fonttools | 4.68.0 | MIT
+  Notice: documentation/assets/licenses/python/fonttools-4.68.0/licenses/LICENSE
+  Notice: documentation/assets/licenses/python/fonttools-4.68.0/licenses/LICENSE.external
+Python | fpdf2 | 2.9.0 | LGPL-3.0-only
+  Notice: documentation/assets/licenses/python/fpdf2-2.9.0/licenses/LICENSE
+Python | gunicorn | Resolved on installation | See upstream distribution
+Python | inflection | 0.5.1 | MIT
+  Notice: documentation/assets/licenses/python/inflection-0.5.1/LICENSE
+Python | jmespath | 1.1.0 | MIT
+  Notice: documentation/assets/licenses/python/jmespath-1.1.0/LICENSE
+Python | jsonschema | 4.26.0 | MIT
+  Notice: documentation/assets/licenses/python/jsonschema-4.26.0/licenses/COPYING
+Python | jsonschema-specifications | 2025.9.1 | MIT
+  Notice: documentation/assets/licenses/python/jsonschema-specifications-2025.9.1/licenses/COPYING
+Python | mysqlclient | 2.3.2 | GPL-2.0-or-later
+  Notice: documentation/assets/licenses/python/mysqlclient-2.3.2/licenses/LICENSE
+Python | openpyxl | 3.1.5 | MIT
+  Notice: documentation/assets/licenses/python/openpyxl-3.1.5/LICENCE.rst
+Python | paytmchecksum | 1.7.0 | MIT
+Python | pillow | 13.0.0 | MIT-CMU
+  Notice: documentation/assets/licenses/python/pillow-13.0.0/licenses/LICENSE
+Python | pycparser | 3.12 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/pycparser-3.12/licenses/LICENSE
+Python | pycryptodome | 3.24.1 | BSD, Public Domain
+  Notice: documentation/assets/licenses/python/pycryptodome-3.24.1/LICENSE.rst
+Python | PyJWT | 2.15.1 | MIT
+  Notice: documentation/assets/licenses/python/PyJWT-2.15.1/licenses/AUTHORS.rst
+  Notice: documentation/assets/licenses/python/PyJWT-2.15.1/licenses/LICENSE
+Python | python-dateutil | 2.9.0.post0 | Dual License
+  Notice: documentation/assets/licenses/python/python-dateutil-2.9.0.post0/LICENSE
+Python | python-dotenv | 1.2.4 | BSD-3-Clause
+  Notice: documentation/assets/licenses/python/python-dotenv-1.2.4/licenses/LICENSE
+Python | PyYAML | 6.0.3 | MIT
+  Notice: documentation/assets/licenses/python/PyYAML-6.0.3/licenses/LICENSE
+Python | redis | 8.2.0 | MIT
+  Notice: documentation/assets/licenses/python/redis-8.2.0/licenses/LICENSE
+Python | referencing | 0.37.0 | MIT
+  Notice: documentation/assets/licenses/python/referencing-0.37.0/licenses/COPYING
+Python | rpds-py | 2026.9.1 | MIT
+  Notice: documentation/assets/licenses/python/rpds-py-2026.9.1/licenses/LICENSE
+Python | s3transfer | 0.19.3 | Apache License 2.0
+  Notice: documentation/assets/licenses/python/s3transfer-0.19.3/LICENSE.txt
+  Notice: documentation/assets/licenses/python/s3transfer-0.19.3/NOTICE.txt
+Python | sentry-sdk | 2.77.0 | MIT
+  Notice: documentation/assets/licenses/python/sentry-sdk-2.77.0/licenses/LICENSE
+Python | six | 1.17.0 | MIT
+  Notice: documentation/assets/licenses/python/six-1.17.0/LICENSE
+Python | sqlparse | 0.6.1 | BSD License
+  Notice: documentation/assets/licenses/python/sqlparse-0.6.1/licenses/AUTHORS
+  Notice: documentation/assets/licenses/python/sqlparse-0.6.1/licenses/LICENSE
+Python | typing_extensions | 4.16.0 | PSF-2.0
+  Notice: documentation/assets/licenses/python/typing_extensions-4.16.0/licenses/LICENSE
+Python | tzdata | 2026.6 | Apache-2.0
+  Notice: documentation/assets/licenses/python/tzdata-2026.6/licenses/LICENSE
+  Notice: documentation/assets/licenses/python/tzdata-2026.6/licenses/licenses/LICENSE_APACHE
+Python | uritemplate | 4.2.0 | BSD 3-Clause OR Apache-2.0
+  Notice: documentation/assets/licenses/python/uritemplate-4.2.0/licenses/LICENSE
+Python | urllib3 | 2.8.0 | MIT
+  Notice: documentation/assets/licenses/python/urllib3-2.8.0/licenses/LICENSE.txt

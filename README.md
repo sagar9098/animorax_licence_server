@@ -9,6 +9,7 @@ Working directory: `AnimoraX/license-server/`.
 ## Local URLs
 
 - Buyer purchase verification: http://127.0.0.1:8001/
+- Public setup/user documentation: http://127.0.0.1:8001/documentation-animorax
 - Owner console: http://127.0.0.1:8001/licensing/
 - API base: http://127.0.0.1:8001/api/v1/licences/
 - Liveness: http://127.0.0.1:8001/health/
@@ -140,7 +141,43 @@ keys and refuses to replace a public key whose matching private key is missing.
 - Token checker verifies signature/expiry and the matching author record.
 - Client setup exports the public PEM and buyer environment fragment.
 - Owner login is rate limited. Forms use CSRF; responses are private/no-store
-  with a no-script CSP. The interface adapts to mobile and light/dark modes.
+  with a restrictive CSP. The interface adapts to mobile and light/dark modes.
+- Public documentation at `/documentation-animorax` includes 19 guides and 20
+  screenshots with arrows, boxes and click-to-enlarge explanations. Covers
+  first-run setup, configuration, admin/seller/customer flows, themes, payment,
+  shipping, storage, database, API, integrations, activation and deployment.
+  No sign-in, purchase code, database or Redis lookup is required to read it.
+  Only explicitly listed guide pages are served; there is no arbitrary file browser.
+
+### Author sign-in security
+
+Both `/licensing/login/` and `/admin/login/` share atomic Redis attempt counters:
+five POST attempts per source IP per minute by default, and ten per account per
+five minutes. `AUTHOR_LOGIN_IP_ATTEMPTS` may set the IP limit between 1 and 20.
+Usernames and IPs are hashed in bucket keys. Untrusted forwarded-IP headers do
+not reset the limit. Ensure your secured reverse proxy supplies the correct
+remote client address; otherwise clients behind one proxy share the IP bucket.
+
+CSRF is checked before counters are consumed. Oversized or duplicate credential
+fields are rejected before password hashing. Redis failure gives a generic 503
+with Retry-After, without bypassing protection or exposing credentials/tracebacks;
+restore Redis connectivity to sign in. Documentation remains available.
+The portal uses Django's parameterized authentication and autoescaped templates,
+allows only active superusers, and redirects success to the fixed owner console.
+Author sessions expire after eight hours and use browser-session cookies; HTTPS
+secure, HttpOnly and SameSite cookie controls apply in production. Django rotates
+the session and CSRF token at login; logout requires POST with CSRF.
+
+### Public documentation deployment
+
+Production URL: `https://licence.indorefreelancer.in/documentation-animorax`.
+The HTML lives under `apps/licensing/templates/licensing/documentation/`; the
+public screenshots/CSS/JS and sanitized configuration examples live under
+`apps/licensing/static/licensing/documentation/assets/`. They are committed with
+this independent service, not loaded from a developer filesystem at runtime.
+Run `python manage.py collectstatic --noinput` during deployment, then restart
+Gunicorn. WhiteNoise serves hashed static assets in production. Never copy real
+`.env` files, signing secrets, SQL exports or buyer uploads into this public tree.
 
 Public purchase verification does not issue an installation token. Installation
 activation is performed by the buyer's backend using the API and its domain/

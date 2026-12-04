@@ -42,6 +42,7 @@ MIDDLEWARE = [
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "apps.common.login_security.AuthorLoginSecurityMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -174,6 +175,9 @@ TIME_ZONE = "UTC"
 LANGUAGE_CODE = "en-us"
 FORMS_URLFIELD_ASSUME_HTTPS = True
 LOGIN_URL = "/licensing/login/"
+AUTHOR_LOGIN_IP_ATTEMPTS = max(1, min(int(env("AUTHOR_LOGIN_IP_ATTEMPTS", "5")), 20))
+SESSION_COOKIE_AGE = 8 * 60 * 60
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_NAME = "animorax_author_session"
 CSRF_COOKIE_NAME = "animorax_author_csrf"
 SESSION_COOKIE_HTTPONLY = True

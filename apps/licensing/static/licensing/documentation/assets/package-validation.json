@@ -1,0 +1,28 @@
+{
+  "snapshot_date": "2026-12-04",
+  "application_version": "1.1.0",
+  "html_guides": 16,
+  "annotated_screenshots": 20,
+  "schema_reference_tables": 194,
+  "synthetic_base_products": 60,
+  "api_schema_paths": 552,
+  "api_route_patterns": 1024,
+  "python_files_syntax_checked": 577,
+  "shell_scripts_syntax_checked": 5,
+  "documentation_links_checked": 292,
+  "compose_yaml_services": {
+    "docker-compose.yml": 6,
+    "docker-compose.prod.yml": 8
+  },
+  "browser_documentation_inspection": "Passed: images, JavaScript, enlarge/close, 390px page overflow.",
+  "secret_and_runtime_data_exclusion": "Passed against source private environment values and forbidden runtime files.",
+  "package_backend_django_check": "Not rerun after final installer changes, per owner instruction.",
+  "docker_image_build": "Not run: Docker is not installed on the preparation workstation.",
+  "demo_seed_execution": "Not run against the live database. Optional fresh-catalogue bootstrap and seed order reviewed.",
+  "external_provider_acceptance": "Requires buyer credentials and real account checks.",
+  "author_licence_endpoint": "Configured: https://licence.indorefreelancer.in/api/v1/licences. Valid purchase/owner-issued demo activation is still required.",
+  "schema_type_inference": "Generation has zero errors; some dynamic response fields use generic schema types.",
+  "verification_scope": "Earlier checks belong to the preceding snapshot. No tests, builds, or application checks were run after the owner requested stopping them during the installer work.",
+  "first_run_installer": "Implemented in core frontend/backend first, then transferred to this folder. Fresh page needs no login/licence; setup-key permission and permanent completion receipt protect first-owner creation.",
+  "buyer_zip": "Premium-Ecommerce-1.1.0.zip rebuilt from the updated prepared folder. No application tests were run for this archive."
+}

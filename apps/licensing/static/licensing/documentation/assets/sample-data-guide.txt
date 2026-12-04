@@ -1,0 +1,65 @@
+# Database
+
+Supported: MySQL 8.0.16+ with InnoDB and utf8mb4. The Docker files use MySQL 8.4.
+SQLite and MariaDB databases are not supported.
+
+- `schema.sql`: **schema reference only**, no live customer/account/order data.
+- `sample_data/catalogue-reference.json`: synthetic catalogue constants, not a database dump.
+- `sample_data/base-catalogue.json`: 60 allowlisted synthetic products, without account, order or credential data.
+- `sample_data/product-import-example.csv`: example for the catalogue import tool.
+- `seed/seed.sh`: runs the included Django seeds in the required order.
+
+## Fresh installation
+
+Use `python manage.py migrate` (or the supplied Docker setup). Django migrations
+are the schema source of truth. Do **not** import schema.sql and then run migrations
+against the same tables; the SQL file is a reference for database administrators.
+
+Create your production administrator through the one-time frontend `/install` wizard
+after running `python manage.py prepare_installation` on the empty migrated database.
+No production administrator password is preinstalled by migrations.
+
+## Optional demo data
+
+Use a fresh disposable **development** database, `READ_ONLY_DEMO=false` and an
+administrator created by you. Complete purchase activation first. Then run from the package root:
+
+```sh
+bash database/seed/seed.sh
+```
+
+Or manually, from `backend/`:
+
+```sh
+python manage.py shell < ../database/seed/bootstrap_catalogue.py
+python manage.py seed_builtin_themes
+python manage.py seed_payment_gateways
+python manage.py seed_shipping_providers
+python manage.py seed_demo_data --orders 20
+python manage.py seed_showcase_data
+python manage.py seed_style_collection
+python manage.py seed_reference_home
+```
+
+Demo seller: `seller@animorax.local` and customer: `customer@animorax.local`.
+The demo-only password set for newly created seed accounts is `AnimoraX-Demo-2026!`.
+Existing passwords are not reset by re-running the seed. Your administrator is
+the administrator created by the first-run wizard. Remove demo accounts or change passwords
+before a real launch. Provider seeds add disabled configuration records; they
+do not supply real merchant/carrier keys.
+
+Uploaded files remain separate from MySQL. Back up the Local media directory and
+remote cloud objects as well as the database. Admin → Database accepts signed
+web-export ZIPs after verification; its restore target must be a separate empty
+database. Server-native backup/restore scripts use SQL plus a checksum manifest.
+
+The CSV is an example, not a universal import: choose an existing approved seller,
+category, unit and warehouse from your installation, or download the current
+template from Business tools before uploading. A fresh migration creates unit
+`pcs` is created by the optional demo bootstrap, which also creates the `electronics` category. Admin imports
+require a seller identifier; seller imports use the signed-in seller.
+
+On PowerShell, run `Get-Content ../database/seed/bootstrap_catalogue.py | python manage.py shell`
+instead of shell input redirection. Bootstrap only on a fresh development catalogue;
+it refuses to merge unrelated products. It uses the existing seed methods, product
+variant service and inventory ledger for the initial fixture prerequisites.

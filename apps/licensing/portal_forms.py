@@ -13,15 +13,16 @@ class AuthorAuthenticationForm(AuthenticationForm):
         label="Email",
         widget=forms.EmailInput(attrs={"autofocus": True, "autocomplete": "username"}),
     )
+    password = forms.CharField(
+        label="Password",
+        strip=False,
+        max_length=1024,
+        widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
+    )
 
     def confirm_login_allowed(self, user):
-        super().confirm_login_allowed(user)
-        if not user.is_superuser:
-            raise forms.ValidationError(
-                self.error_messages["invalid_login"],
-                code="invalid_login",
-                params={"username": "email"},
-            )
+        if not user.is_active or not user.is_superuser:
+            raise self.get_invalid_login_error()
 
 
 class ProductForm(forms.ModelForm):

@@ -1,0 +1,1910 @@
+[
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/ai",
+    "version": "2.16.0",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/analytics",
+    "version": "0.10.25",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/analytics-compat",
+    "version": "0.2.31",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/analytics-types",
+    "version": "0.8.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app",
+    "version": "0.16.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-check",
+    "version": "0.13.1",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-check-compat",
+    "version": "0.4.7",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-check-interop-types",
+    "version": "0.3.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-check-types",
+    "version": "0.5.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-compat",
+    "version": "0.5.18",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/app-types",
+    "version": "0.9.6",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/auth",
+    "version": "1.13.6",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/auth",
+    "version": "1.13.6",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/auth-compat",
+    "version": "0.6.11",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/auth-interop-types",
+    "version": "0.2.6",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/auth-types",
+    "version": "0.13.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/component",
+    "version": "0.7.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/data-connect",
+    "version": "0.7.4",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/database",
+    "version": "1.1.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/database-compat",
+    "version": "2.1.7",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/database-types",
+    "version": "1.0.22",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/firestore",
+    "version": "4.17.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/firestore-compat",
+    "version": "0.4.14",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/firestore-types",
+    "version": "3.0.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/functions",
+    "version": "0.14.0",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/functions-compat",
+    "version": "0.5.0",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/functions-types",
+    "version": "0.6.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/installations",
+    "version": "0.6.24",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/installations-compat",
+    "version": "0.2.24",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/installations-types",
+    "version": "0.5.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/logger",
+    "version": "0.5.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/messaging",
+    "version": "0.13.3",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/messaging-compat",
+    "version": "0.2.30",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/messaging-interop-types",
+    "version": "0.2.6",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/performance",
+    "version": "0.7.14",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/performance-compat",
+    "version": "0.2.27",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/performance-types",
+    "version": "0.2.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/remote-config",
+    "version": "0.9.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/remote-config-compat",
+    "version": "0.2.29",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/remote-config-types",
+    "version": "0.5.2",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/storage",
+    "version": "0.14.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/storage-compat",
+    "version": "0.4.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/storage-types",
+    "version": "0.8.5",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/util",
+    "version": "1.15.3",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@firebase/webchannel-wrapper",
+    "version": "1.0.7",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@grpc/grpc-js",
+    "version": "1.14.7",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/-grpc-grpc-js-1.14.7/LICENSE"
+    ],
+    "homepage": "https://grpc.io/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@grpc/proto-loader",
+    "version": "0.8.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/-grpc-proto-loader-0.8.1/LICENSE"
+    ],
+    "homepage": "https://grpc.io/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@grpc/proto-loader",
+    "version": "0.7.15",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/-grpc-proto-loader-0.7.15/LICENSE"
+    ],
+    "homepage": "https://grpc.io/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@gsap/react",
+    "version": "2.1.2",
+    "license": "SEE LICENSE AT https://gsap.com/standard-license",
+    "notices": [],
+    "homepage": "https://github.com/greensock/react#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@hookform/resolvers",
+    "version": "5.5.7",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-hookform-resolvers-5.5.7/LICENSE"
+    ],
+    "homepage": "https://react-hook-form.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@img/colour",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-img-colour-1.1.0/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@img/sharp-win32-x64",
+    "version": "0.35.6",
+    "license": "Apache-2.0 AND LGPL-3.0-or-later",
+    "notices": [
+      "documentation/assets/licenses/javascript/-img-sharp-win32-x64-0.35.6/LICENSE"
+    ],
+    "homepage": "https://sharp.pixelplumbing.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@js-sdsl/ordered-map",
+    "version": "4.4.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-js-sdsl-ordered-map-4.4.2/LICENSE"
+    ],
+    "homepage": "https://js-sdsl.org"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@next/env",
+    "version": "16.5.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-next-env-16.5.0/license.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@next/safe-image-optimization",
+    "version": "0.0.5",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-next-safe-image-optimization-0.0.5/license.md"
+    ],
+    "homepage": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@next/safe-image-optimization-win32-x64-msvc",
+    "version": "0.0.5",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-next-safe-image-optimization-win32-x64-msvc-0.0.5/license.md"
+    ],
+    "homepage": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@next/swc-win32-x64-msvc",
+    "version": "16.5.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-next-swc-win32-x64-msvc-16.5.0/license.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@playwright/test",
+    "version": "1.62.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/-playwright-test-1.62.1/LICENSE",
+      "documentation/assets/licenses/javascript/-playwright-test-1.62.1/NOTICE"
+    ],
+    "homepage": "https://playwright.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/aspromise",
+    "version": "1.1.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-aspromise-1.1.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/base64",
+    "version": "1.1.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-base64-1.1.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/codegen",
+    "version": "2.0.5",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-codegen-2.0.5/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/eventemitter",
+    "version": "1.1.1",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-eventemitter-1.1.1/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/fetch",
+    "version": "1.1.1",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-fetch-1.1.1/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/float",
+    "version": "1.0.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-float-1.0.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/path",
+    "version": "1.1.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-path-1.1.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/pool",
+    "version": "1.1.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-pool-1.1.0/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@protobufjs/utf8",
+    "version": "1.1.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/-protobufjs-utf8-1.1.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-standard-schema-spec-1.1.0/LICENSE"
+    ],
+    "homepage": "https://standardschema.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@standard-schema/utils",
+    "version": "0.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-standard-schema-utils-0.3.0/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@swc/helpers",
+    "version": "0.5.24",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/-swc-helpers-0.5.24/LICENSE"
+    ],
+    "homepage": "https://swc.rs"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@tanstack/query-core",
+    "version": "5.101.4",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-tanstack-query-core-5.101.4/LICENSE"
+    ],
+    "homepage": "https://tanstack.com/query"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@tanstack/react-query",
+    "version": "5.101.4",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-tanstack-react-query-5.101.4/LICENSE"
+    ],
+    "homepage": "https://tanstack.com/query"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@types/node",
+    "version": "26.1.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-types-node-26.1.2/LICENSE"
+    ],
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "@types/react",
+    "version": "19.2.18",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/-types-react-19.2.18/LICENSE"
+    ],
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "agent-base",
+    "version": "6.0.2",
+    "license": "MIT",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "ansi-regex",
+    "version": "5.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/ansi-regex-5.0.1/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "ansi-styles",
+    "version": "4.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/ansi-styles-4.3.0/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "asynckit",
+    "version": "0.4.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/asynckit-0.4.0/LICENSE"
+    ],
+    "homepage": "https://github.com/alexindigo/asynckit#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "axios",
+    "version": "1.22.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/axios-1.22.0/LICENSE"
+    ],
+    "homepage": "https://axios-http.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "baseline-browser-mapping",
+    "version": "2.11.9",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/baseline-browser-mapping-2.11.9/LICENSE.txt"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "call-bind-apply-helpers",
+    "version": "1.0.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/call-bind-apply-helpers-1.0.2/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/call-bind-apply-helpers#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "caniuse-lite",
+    "version": "1.0.30001806",
+    "license": "CC-BY-4.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/caniuse-lite-1.0.30001806/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "client-only",
+    "version": "0.0.1",
+    "license": "MIT",
+    "notices": [],
+    "homepage": "https://reactjs.org/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "cliui",
+    "version": "8.0.1",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/cliui-8.0.1/LICENSE.txt"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "color-convert",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/color-convert-2.0.1/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "color-name",
+    "version": "1.1.4",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/color-name-1.1.4/LICENSE"
+    ],
+    "homepage": "https://github.com/colorjs/color-name"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "combined-stream",
+    "version": "1.0.8",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/combined-stream-1.0.8/License"
+    ],
+    "homepage": "https://github.com/felixge/node-combined-stream"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "csstype",
+    "version": "3.2.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/csstype-3.2.3/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "debug",
+    "version": "4.4.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/debug-4.4.3/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "delayed-stream",
+    "version": "1.0.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/delayed-stream-1.0.0/License"
+    ],
+    "homepage": "https://github.com/felixge/node-delayed-stream"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/detect-libc-2.1.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "dunder-proto",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/dunder-proto-1.0.1/LICENSE"
+    ],
+    "homepage": "https://github.com/es-shims/dunder-proto#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "emoji-regex",
+    "version": "8.0.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/emoji-regex-8.0.0/LICENSE-MIT.txt"
+    ],
+    "homepage": "https://mths.be/emoji-regex"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "es-define-property",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/es-define-property-1.0.1/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/es-define-property#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "es-errors",
+    "version": "1.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/es-errors-1.3.0/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/es-errors#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "es-object-atoms",
+    "version": "1.1.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/es-object-atoms-1.1.2/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/es-object-atoms#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "es-set-tostringtag",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/es-set-tostringtag-2.1.0/LICENSE"
+    ],
+    "homepage": "https://github.com/es-shims/es-set-tostringtag#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "escalade",
+    "version": "3.2.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/escalade-3.2.0/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "faye-websocket",
+    "version": "0.11.4",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/faye-websocket-0.11.4/LICENSE.md"
+    ],
+    "homepage": "https://github.com/faye/faye-websocket-node"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "firebase",
+    "version": "12.19.0",
+    "license": "Apache-2.0",
+    "notices": [],
+    "homepage": "https://firebase.google.com/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "follow-redirects",
+    "version": "1.16.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/follow-redirects-1.16.3/LICENSE"
+    ],
+    "homepage": "https://github.com/follow-redirects/follow-redirects"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "form-data",
+    "version": "4.0.6",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/form-data-4.0.6/License"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "framer-motion",
+    "version": "12.43.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/framer-motion-12.43.0/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "function-bind",
+    "version": "1.1.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/function-bind-1.1.2/LICENSE"
+    ],
+    "homepage": "https://github.com/Raynos/function-bind"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "get-caller-file",
+    "version": "2.0.5",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/get-caller-file-2.0.5/LICENSE.md"
+    ],
+    "homepage": "https://github.com/stefanpenner/get-caller-file#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "get-intrinsic",
+    "version": "1.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/get-intrinsic-1.3.0/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/get-intrinsic#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "get-proto",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/get-proto-1.0.1/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/get-proto#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "gopd",
+    "version": "1.2.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/gopd-1.2.0/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/gopd#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "gsap",
+    "version": "3.15.0",
+    "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+    "notices": [],
+    "homepage": "https://gsap.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "has-symbols",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/has-symbols-1.1.0/LICENSE"
+    ],
+    "homepage": "https://github.com/ljharb/has-symbols#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "has-tostringtag",
+    "version": "1.0.2",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/has-tostringtag-1.0.2/LICENSE"
+    ],
+    "homepage": "https://github.com/inspect-js/has-tostringtag#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "hasown",
+    "version": "2.0.4",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/hasown-2.0.4/LICENSE"
+    ],
+    "homepage": "https://github.com/inspect-js/hasOwn#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "http-parser-js",
+    "version": "0.5.10",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/http-parser-js-0.5.10/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "https-proxy-agent",
+    "version": "5.0.1",
+    "license": "MIT",
+    "notices": [],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "idb",
+    "version": "7.1.1",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/idb-7.1.1/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "is-fullwidth-code-point",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/is-fullwidth-code-point-3.0.0/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "lodash.camelcase",
+    "version": "4.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/lodash.camelcase-4.3.0/LICENSE"
+    ],
+    "homepage": "https://lodash.com/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "long",
+    "version": "5.3.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/long-5.3.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "lucide-react",
+    "version": "1.82.0",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/lucide-react-1.82.0/LICENSE"
+    ],
+    "homepage": "https://lucide.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "math-intrinsics",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/math-intrinsics-1.1.0/LICENSE"
+    ],
+    "homepage": "https://github.com/es-shims/math-intrinsics#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "mime-db",
+    "version": "1.52.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/mime-db-1.52.0/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "mime-types",
+    "version": "2.1.35",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/mime-types-2.1.35/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "motion-dom",
+    "version": "12.43.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/motion-dom-12.43.0/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "motion-utils",
+    "version": "12.39.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/motion-utils-12.39.0/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "ms",
+    "version": "2.1.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/ms-2.1.3/license.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/nanoid-3.3.20/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "next",
+    "version": "16.5.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/next-16.5.0/license.md"
+    ],
+    "homepage": "https://nextjs.org"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/picocolors-1.1.1/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "playwright",
+    "version": "1.62.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/playwright-1.62.1/LICENSE",
+      "documentation/assets/licenses/javascript/playwright-1.62.1/NOTICE"
+    ],
+    "homepage": "https://playwright.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "playwright-core",
+    "version": "1.62.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/playwright-core-1.62.1/LICENSE",
+      "documentation/assets/licenses/javascript/playwright-core-1.62.1/NOTICE"
+    ],
+    "homepage": "https://playwright.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "postcss",
+    "version": "8.5.34",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/postcss-8.5.34/LICENSE"
+    ],
+    "homepage": "https://postcss.org/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "protobufjs",
+    "version": "7.6.6",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/protobufjs-7.6.6/LICENSE"
+    ],
+    "homepage": "https://protobufjs.github.io/protobuf.js/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "re2js",
+    "version": "2.10.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/re2js-2.10.0/LICENSE"
+    ],
+    "homepage": "https://github.com/le0pard/re2js#readme"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "react",
+    "version": "19.2.8",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/react-19.2.8/LICENSE"
+    ],
+    "homepage": "https://react.dev/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "react-dom",
+    "version": "19.2.8",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/react-dom-19.2.8/LICENSE"
+    ],
+    "homepage": "https://react.dev/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "react-hook-form",
+    "version": "7.84.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/react-hook-form-7.84.0/LICENSE"
+    ],
+    "homepage": "https://react-hook-form.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "require-directory",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/require-directory-2.1.1/LICENSE"
+    ],
+    "homepage": "https://github.com/troygoode/node-require-directory/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "safe-buffer",
+    "version": "5.2.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/safe-buffer-5.2.1/LICENSE"
+    ],
+    "homepage": "https://github.com/feross/safe-buffer"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "scheduler",
+    "version": "0.27.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/scheduler-0.27.0/LICENSE"
+    ],
+    "homepage": "https://react.dev/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "semver",
+    "version": "7.8.6",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/semver-7.8.6/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "sharp",
+    "version": "0.35.6",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/sharp-0.35.6/LICENSE"
+    ],
+    "homepage": "https://sharp.pixelplumbing.com"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/javascript/source-map-js-1.3.0/LICENSE"
+    ],
+    "homepage": "https://github.com/7rulnik/source-map-js"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "string-width",
+    "version": "4.2.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/string-width-4.2.3/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "strip-ansi",
+    "version": "6.0.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/strip-ansi-6.0.1/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "styled-jsx",
+    "version": "5.1.6",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/styled-jsx-5.1.6/license.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "tslib",
+    "version": "2.8.1",
+    "license": "0BSD",
+    "notices": [
+      "documentation/assets/licenses/javascript/tslib-2.8.1/LICENSE.txt"
+    ],
+    "homepage": "https://www.typescriptlang.org/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "undici-types",
+    "version": "8.3.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/undici-types-8.3.0/LICENSE"
+    ],
+    "homepage": "https://undici.nodejs.org"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "web-vitals",
+    "version": "4.2.4",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/web-vitals-4.2.4/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "websocket-driver",
+    "version": "0.8.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/websocket-driver-0.8.2/LICENSE.md"
+    ],
+    "homepage": "https://github.com/faye/websocket-driver-node"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "websocket-extensions",
+    "version": "0.3.0",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/javascript/websocket-extensions-0.3.0/LICENSE.md"
+    ],
+    "homepage": "http://github.com/faye/websocket-extensions-node"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "wrap-ansi",
+    "version": "7.0.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/wrap-ansi-7.0.0/license"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "y18n",
+    "version": "5.0.8",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/y18n-5.0.8/LICENSE"
+    ],
+    "homepage": "https://github.com/yargs/y18n"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "yargs",
+    "version": "17.7.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/yargs-17.7.3/LICENSE"
+    ],
+    "homepage": "https://yargs.js.org/"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "yargs-parser",
+    "version": "21.1.1",
+    "license": "ISC",
+    "notices": [
+      "documentation/assets/licenses/javascript/yargs-parser-21.1.1/LICENSE.txt"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "zod",
+    "version": "4.6.7",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/zod-4.6.7/LICENSE"
+    ],
+    "homepage": "https://zod.dev"
+  },
+  {
+    "ecosystem": "JavaScript",
+    "name": "zustand",
+    "version": "5.0.14",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/javascript/zustand-5.0.14/LICENSE"
+    ],
+    "homepage": "https://github.com/pmndrs/zustand"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "asgiref",
+    "version": "3.13.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/asgiref-3.13.0/licenses/LICENSE"
+    ],
+    "homepage": "https://github.com/django/asgiref/"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/attrs-26.1.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "boto3",
+    "version": "1.44.18",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/boto3-1.44.18/LICENSE",
+      "documentation/assets/licenses/python/boto3-1.44.18/NOTICE"
+    ],
+    "homepage": "https://github.com/boto/boto3"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "botocore",
+    "version": "1.44.18",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/botocore-1.44.18/LICENSE.txt",
+      "documentation/assets/licenses/python/botocore-1.44.18/NOTICE"
+    ],
+    "homepage": "https://github.com/boto/botocore"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "certifi",
+    "version": "2026.10.23",
+    "license": "MPL-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/certifi-2026.10.23/licenses/LICENSE"
+    ],
+    "homepage": "https://github.com/certifi/python-certifi"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "notices": [
+      "documentation/assets/licenses/python/cffi-2.1.1/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "cloudinary",
+    "version": "1.47.0",
+    "license": "MIT License (full text in notices)",
+    "notices": [
+      "documentation/assets/licenses/python/cloudinary-1.47.0/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "cryptography",
+    "version": "51.0.0",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE",
+      "documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE.APACHE",
+      "documentation/assets/licenses/python/cryptography-51.0.0/licenses/LICENSE.BSD"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "license": "PSFL",
+    "notices": [
+      "documentation/assets/licenses/python/defusedxml-0.7.1/LICENSE"
+    ],
+    "homepage": "https://github.com/tiran/defusedxml"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "Django",
+    "version": "5.2.20",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/Django-5.2.20/licenses/AUTHORS",
+      "documentation/assets/licenses/python/Django-5.2.20/licenses/LICENSE",
+      "documentation/assets/licenses/python/Django-5.2.20/licenses/LICENSE.python"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "django-filter",
+    "version": "25.2",
+    "license": "BSD License",
+    "notices": [
+      "documentation/assets/licenses/python/django-filter-25.2/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "django-redis",
+    "version": "5.4.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/django-redis-5.4.0/LICENSE"
+    ],
+    "homepage": "https://github.com/jazzband/django-redis"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "djangorestframework",
+    "version": "3.18.3",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/djangorestframework-3.18.3/licenses/LICENSE.md"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "djangorestframework_simplejwt",
+    "version": "5.5.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/djangorestframework_simplejwt-5.5.1/licenses/LICENSE.txt"
+    ],
+    "homepage": "https://github.com/jazzband/djangorestframework-simplejwt"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "drf-spectacular",
+    "version": "0.30.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/drf-spectacular-0.30.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "et_xmlfile",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/et_xmlfile-2.0.0/LICENCE.python",
+      "documentation/assets/licenses/python/et_xmlfile-2.0.0/LICENCE.rst"
+    ],
+    "homepage": "https://foss.heptapod.net/openpyxl/et_xmlfile"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "fonttools",
+    "version": "4.68.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/fonttools-4.68.0/licenses/LICENSE",
+      "documentation/assets/licenses/python/fonttools-4.68.0/licenses/LICENSE.external"
+    ],
+    "homepage": "http://github.com/fonttools/fonttools"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "fpdf2",
+    "version": "2.9.0",
+    "license": "LGPL-3.0-only",
+    "notices": [
+      "documentation/assets/licenses/python/fpdf2-2.9.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "gunicorn",
+    "version": "Resolved on installation",
+    "license": "See upstream distribution",
+    "notices": []
+  },
+  {
+    "ecosystem": "Python",
+    "name": "inflection",
+    "version": "0.5.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/inflection-0.5.1/LICENSE"
+    ],
+    "homepage": "https://github.com/jpvanhal/inflection"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "jmespath",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/jmespath-1.1.0/LICENSE"
+    ],
+    "homepage": "https://github.com/jmespath/jmespath.py"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/jsonschema-4.26.0/licenses/COPYING"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/jsonschema-specifications-2025.9.1/licenses/COPYING"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "mysqlclient",
+    "version": "2.3.2",
+    "license": "GPL-2.0-or-later",
+    "notices": [
+      "documentation/assets/licenses/python/mysqlclient-2.3.2/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/openpyxl-3.1.5/LICENCE.rst"
+    ],
+    "homepage": "https://openpyxl.readthedocs.io"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "paytmchecksum",
+    "version": "1.7.0",
+    "license": "MIT",
+    "notices": [],
+    "homepage": "https://github.com/paytm/Paytm_Python_Checksum"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "pillow",
+    "version": "13.0.0",
+    "license": "MIT-CMU",
+    "notices": [
+      "documentation/assets/licenses/python/pillow-13.0.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/pycparser-3.12/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "pycryptodome",
+    "version": "3.24.1",
+    "license": "BSD, Public Domain",
+    "notices": [
+      "documentation/assets/licenses/python/pycryptodome-3.24.1/LICENSE.rst"
+    ],
+    "homepage": "https://www.pycryptodome.org"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/PyJWT-2.15.1/licenses/AUTHORS.rst",
+      "documentation/assets/licenses/python/PyJWT-2.15.1/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "license": "Dual License",
+    "notices": [
+      "documentation/assets/licenses/python/python-dateutil-2.9.0.post0/LICENSE"
+    ],
+    "homepage": "https://github.com/dateutil/dateutil"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "documentation/assets/licenses/python/python-dotenv-1.2.4/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "PyYAML",
+    "version": "6.0.3",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/PyYAML-6.0.3/licenses/LICENSE"
+    ],
+    "homepage": "https://pyyaml.org/"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "redis",
+    "version": "8.2.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/redis-8.2.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/referencing-0.37.0/licenses/COPYING"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/rpds-py-2026.9.1/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "s3transfer",
+    "version": "0.19.3",
+    "license": "Apache License 2.0",
+    "notices": [
+      "documentation/assets/licenses/python/s3transfer-0.19.3/LICENSE.txt",
+      "documentation/assets/licenses/python/s3transfer-0.19.3/NOTICE.txt"
+    ],
+    "homepage": "https://github.com/boto/s3transfer"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "sentry-sdk",
+    "version": "2.77.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/sentry-sdk-2.77.0/licenses/LICENSE"
+    ],
+    "homepage": "https://github.com/getsentry/sentry-python"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "six",
+    "version": "1.17.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/six-1.17.0/LICENSE"
+    ],
+    "homepage": "https://github.com/benjaminp/six"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "sqlparse",
+    "version": "0.6.1",
+    "license": "BSD License",
+    "notices": [
+      "documentation/assets/licenses/python/sqlparse-0.6.1/licenses/AUTHORS",
+      "documentation/assets/licenses/python/sqlparse-0.6.1/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/typing_extensions-4.16.0/licenses/LICENSE"
+    ],
+    "homepage": ""
+  },
+  {
+    "ecosystem": "Python",
+    "name": "tzdata",
+    "version": "2026.6",
+    "license": "Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/tzdata-2026.6/licenses/LICENSE",
+      "documentation/assets/licenses/python/tzdata-2026.6/licenses/licenses/LICENSE_APACHE"
+    ],
+    "homepage": "https://github.com/python/tzdata"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "uritemplate",
+    "version": "4.2.0",
+    "license": "BSD 3-Clause OR Apache-2.0",
+    "notices": [
+      "documentation/assets/licenses/python/uritemplate-4.2.0/licenses/LICENSE"
+    ],
+    "homepage": "https://uritemplate.readthedocs.org"
+  },
+  {
+    "ecosystem": "Python",
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT",
+    "notices": [
+      "documentation/assets/licenses/python/urllib3-2.8.0/licenses/LICENSE.txt"
+    ],
+    "homepage": ""
+  }
+]

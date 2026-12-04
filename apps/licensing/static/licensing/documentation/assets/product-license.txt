@@ -1,0 +1,25 @@
+Premium Ecommerce / AnimoraX
+Copyright (c) the product author. All rights reserved in original product code.
+
+This item is supplied under the Envato Market licence attached to the buyer's
+CodeCanyon purchase. The official licence certificate and terms govern use;
+this notice does not replace or expand them.
+
+Regular / Extended licence information:
+https://codecanyon.net/licenses/standard
+https://codecanyon.net/licenses/terms/regular
+https://codecanyon.net/licenses/terms/extended
+
+Do not redistribute, resell or publish this source package as a competing item
+or transfer activation credentials contrary to the applicable licence.
+Keep the buyer purchase code and server credentials private.
+
+Third-party software, fonts and media remain under their respective licences.
+See THIRD-PARTY-LICENSES.txt and documentation/credits.html.
+Payment, shipping, SMS, email, cloud storage and AI services require separate
+provider accounts and may incur their own charges. No provider credentials,
+Envato author token, private signing key or production customer database is
+included in this distribution.
+
+Mobile applications and the author's independent licence-server website are
+not included in this web storefront/admin/seller package.

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "storefront",
+    "path": "/",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Search products and brands here.",
+        "x": 252.90625,
+        "y": 14,
+        "width": 425.4375,
+        "height": 40
+      },
+      {
+        "text": "Open the complete catalogue.",
+        "x": 779.0625,
+        "y": 14,
+        "width": 57.59375,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "id": "admin-dashboard",
+    "path": "/admin",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Build and reorder storefront sections.",
+        "x": 12,
+        "y": 729,
+        "width": 199,
+        "height": 36
+      },
+      {
+        "text": "Review and manage marketplace products.",
+        "x": 12,
+        "y": 413,
+        "width": 199,
+        "height": 36
+      }
+    ]
+  },
+  {
+    "id": "admin-homepage",
+    "path": "/admin/homepage",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Enter the section content and display options.",
+        "x": 285,
+        "y": 558.2322998046875,
+        "width": 304.5,
+        "height": 40.6875
+      },
+      {
+        "text": "Preview the storefront after saving a section.",
+        "x": 1233.09375,
+        "y": 235.1875,
+        "width": 145.90625,
+        "height": 38
+      }
+    ]
+  },
+  {
+    "id": "admin-branding",
+    "path": "/admin/branding",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Change the storefront name.",
+        "x": 285,
+        "y": 278.578125,
+        "width": 523,
+        "height": 40.6875
+      },
+      {
+        "text": "Upload the brand icon or logo.",
+        "x": 285,
+        "y": 536.4375,
+        "width": 523,
+        "height": 50.6875
+      }
+    ]
+  },
+  {
+    "id": "admin-themes",
+    "path": "/admin/themes",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Preview a theme before publishing it.",
+        "x": 271.390625,
+        "y": 608.390625,
+        "width": 116.421875,
+        "height": 38
+      },
+      {
+        "text": "Compare built-in theme personalities.",
+        "x": 252,
+        "y": 185.6875,
+        "width": 279.203125,
+        "height": 526.09375
+      }
+    ]
+  },
+  {
+    "id": "seller-dashboard",
+    "path": "/seller",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Manage your own product catalogue.",
+        "x": 12,
+        "y": 131,
+        "width": 199,
+        "height": 36
+      },
+      {
+        "text": "Open your customer orders and fulfilment actions.",
+        "x": 12,
+        "y": 209,
+        "width": 199,
+        "height": 36
+      }
+    ]
+  },
+  {
+    "id": "seller-products",
+    "path": "/seller/products",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Create or manage a product in your own store.",
+        "x": 277,
+        "y": 814.40625,
+        "width": 319.1875,
+        "height": 38
+      }
+    ]
+  },
+  {
+    "id": "seller-finance",
+    "path": "/seller/finance",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Choose the report currency and inspect conversion feedback.",
+        "x": 252,
+        "y": 210.078125,
+        "width": 1160,
+        "height": 40
+      }
+    ]
+  },
+  {
+    "id": "admin-payments",
+    "path": "/admin/payments",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Select a payment gateway adapter.",
+        "x": 285,
+        "y": 921.46875,
+        "width": 537,
+        "height": 40
+      },
+      {
+        "text": "Enter provider details and backend variable names.",
+        "x": 285,
+        "y": 836.390625,
+        "width": 537,
+        "height": 40.6875
+      }
+    ]
+  },
+  {
+    "id": "admin-shipping",
+    "path": "/admin/shipping",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Select a seller before loading its shipping setup.",
+        "x": 285,
+        "y": 344.16070556640625,
+        "width": 510,
+        "height": 40
+      },
+      {
+        "text": "Configure carrier accounts, zones and methods for this store.",
+        "x": 252,
+        "y": 487.1717529296875,
+        "width": 570,
+        "height": 504.8125
+      }
+    ]
+  },
+  {
+    "id": "admin-storage",
+    "path": "/admin/storage",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Choose the default for new and updated uploads.",
+        "x": 277,
+        "y": 316.015625,
+        "width": 1110,
+        "height": 40
+      },
+      {
+        "text": "Save provider credentials before selecting cloud storage.",
+        "x": 252,
+        "y": 504.453125,
+        "width": 1160,
+        "height": 594.328125
+      }
+    ]
+  },
+  {
+    "id": "admin-database",
+    "path": "/admin/database",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Confirm your administrator password to export.",
+        "x": 277,
+        "y": 328.171875,
+        "width": 520,
+        "height": 40.6875
+      },
+      {
+        "text": "Upload an export ZIP; verify it before importing.",
+        "x": 867,
+        "y": 328.171875,
+        "width": 520,
+        "height": 42.1875
+      }
+    ]
+  },
+  {
+    "id": "admin-business",
+    "path": "/admin/marketplace",
+    "width": 1440,
+    "height": 1100,
+    "annotations": [
+      {
+        "text": "Open the required business tool or configuration group.",
+        "x": 252,
+        "y": 185.6875,
+        "width": 1160,
+        "height": 51.1875
+      },
+      {
+        "text": "Change business rules here, then save the settings.",
+        "x": 252,
+        "y": 272.875,
+        "width": 1160,
+        "height": 4122.265625
+      }
+    ]
+  },
+  {
+    "id": "installer-access",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Enter the private setup key printed by the server command.",
+        "x": 227,
+        "y": 514.09375,
+        "width": 986,
+        "height": 44.5
+      }
+    ]
+  },
+  {
+    "id": "installer-checks",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Resolve all required backend checks before continuing.",
+        "x": 227,
+        "y": 510.875,
+        "width": 986,
+        "height": 442
+      }
+    ]
+  },
+  {
+    "id": "installer-store",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Set the store identity, legal contact and dispatch details.",
+        "x": 227,
+        "y": 527.53125,
+        "width": 482,
+        "height": 44.5
+      }
+    ]
+  },
+  {
+    "id": "installer-admin",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Create your own administrator. Never publish these credentials.",
+        "x": 227,
+        "y": 707.625,
+        "width": 482,
+        "height": 44.5
+      }
+    ]
+  },
+  {
+    "id": "installer-features",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Choose the business switches and numeric limits to save.",
+        "x": 227,
+        "y": 486.875,
+        "width": 986,
+        "height": 506.875
+      }
+    ]
+  },
+  {
+    "id": "installer-services",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Choose the initial theme and services to configure in admin.",
+        "x": 227,
+        "y": 637.53125,
+        "width": 986,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "id": "installer-review",
+    "path": "/install",
+    "width": 1440,
+    "height": 1100,
+    "illustrative": true,
+    "annotations": [
+      {
+        "text": "Review the settings. Completion permanently closes the installer.",
+        "x": 227,
+        "y": 923.9375,
+        "width": 986,
+        "height": 48
+      }
+    ]
+  }
+]

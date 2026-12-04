@@ -1,6 +1,5 @@
 """Private author console. Uses existing purchase verification and token services."""
 
-import hashlib
 import uuid
 from datetime import UTC, datetime
 from functools import wraps
@@ -9,7 +8,6 @@ from cryptography.hazmat.primitives import serialization
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
-from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
@@ -67,26 +65,6 @@ class AuthorLoginView(LoginView):
     def dispatch(self, request, *args, **kwargs):
         if settings.LICENSE_SERVER_ROLE != "author":
             raise Http404
-        if request.method == "POST":
-            identity = hashlib.sha256(
-                request.META.get("REMOTE_ADDR", "").encode()
-            ).hexdigest()
-            key = "licensing:portal-login:" + identity
-            if not cache.add(key, 1, 60):
-                try:
-                    attempts = cache.incr(key)
-                except ValueError:
-                    cache.set(key, 1, 60)
-                    attempts = 1
-                if attempts > 5:
-                    response = render(
-                        request,
-                        self.template_name,
-                        {"form": self.get_form(), "rate_limited": True},
-                        status=429,
-                    )
-                    response["Retry-After"] = "60"
-                    return private_response(response)
         return private_response(super().dispatch(request, *args, **kwargs))
 
     def get_success_url(self):
