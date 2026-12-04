@@ -1,0 +1,179 @@
+# AnimoraX Licence Website & API
+
+Independent author/buyer website with its own Django REST backend, MySQL
+database, owner accounts and Ed25519 keys. It does not import or run the
+marketplace backend or frontend.
+
+Working directory: `AnimoraX/license-server/`.
+
+## Local URLs
+
+- Buyer purchase verification: http://127.0.0.1:8001/
+- Owner console: http://127.0.0.1:8001/licensing/
+- API base: http://127.0.0.1:8001/api/v1/licences/
+- Liveness: http://127.0.0.1:8001/health/
+
+Local development has a separate `animorax_licensing` MySQL database. It uses
+its own Django session/cookie names and an isolated Redis cache-key prefix.
+No marketplace customers, carts or orders are used by this service.
+
+## Source layout
+
+```text
+manage.py                          Independent server entry point
+config/                            Settings, WSGI and routes
+apps/licensing/templates/licensing/ Buyer website and owner pages
+apps/licensing/static/licensing/    Responsive light/dark CSS
+apps/licensing/portal.py            Owner dashboard/forms/downloads
+apps/licensing/buyer.py             Public purchase verification
+apps/licensing/services.py          Activation/validation/transfer rules
+apps/licensing/crypto.py            Ed25519 signing and verification
+apps/licensing/migrations/          Independent licensing schema
+apps/common/                       Standalone validation/HTTPS helpers
+.env                               Private runtime keys and database credentials
+client.env.example                 Public buyer configuration only
+```
+
+## Install and run independently
+
+Python 3.12+, MySQL 8.0.16+ with InnoDB/utf8mb4, and Redis are required for
+production. No Next.js/Node build is needed; Django renders the website.
+
+```sh
+python -m venv .venv
+# Activate .venv using the normal command for your OS.
+python -m pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` for a fresh deployment. Configure a unique Django
+secret of at least 50 characters, separate MySQL database/user, Redis and hosts.
+This author project already has a generated public key: securely provision its
+matching private signing key and original purchase encryption/hash keys from
+the author's private environment before running the setup command. Never
+generate replacement keys merely because the deployment is on another host.
+Use `DJANGO_DEBUG=true` only for local loopback development.
+
+```sh
+python manage.py migrate
+python manage.py configure_license_author --server-url http://127.0.0.1:8001/api/v1/licences
+python manage.py createsuperuser
+python manage.py runserver 127.0.0.1:8001 --noreload
+```
+
+Use an email address as the owner's **username** so it matches the website's
+email login field. Only active Super Admin accounts can use the owner console.
+
+The current workspace already contains generated keys in its private `.env`.
+Do not copy, print or commit that file. The key setup command preserves existing
+keys and refuses to replace a public key whose matching private key is missing.
+
+## Website functionality
+
+- Public buyer form checks an actual Envato purchase against the selected item.
+  Purchase codes are masked and are not echoed in results.
+- Owner overview shows products, installations, releases and setup readiness.
+- Product registry stores real Envato item IDs, versions and activation limits.
+- Activations can be searched/filtered and explicitly revoked; changes are logged.
+- Release metadata includes HTTPS download URL, SHA-256, notes and publication.
+- Token checker verifies signature/expiry and the matching author record.
+- Client setup exports the public PEM and buyer environment fragment.
+- Owner login is rate limited. Forms use CSRF; responses are private/no-store
+  with a no-script CSP. The interface adapts to mobile and light/dark modes.
+
+Public purchase verification does not issue an installation token. Installation
+activation is performed by the buyer's backend using the API and its domain/
+installation ID. Owner demo grants are explicitly distinguished from Envato purchases.
+
+## Owner demo websites (optional, no Envato request)
+
+Set this **only in the independent licence server's private `.env`**:
+
+```dotenv
+LICENSE_OWNER_DEMO_KEY=
+```
+
+Blank disables owner demo activation. Generate a private random UUID v4 with
+`python -c "import uuid; print(uuid.uuid4())"` and put that value after `=`.
+Restart the licence server after changing it. Do not commit, distribute, place in
+`NEXT_PUBLIC_*`, or include this owner key in the buyer package/client export.
+
+1. In the owner console register an active product whose code matches
+   `LICENSE_PRODUCT_CODE` (normally `animorax`). The real Envato item ID can remain
+   blank for an owner-demo-only product; do not enter a fake ID.
+2. On your own demo store, use this key as the purchase code in the existing
+   activation screen, or send it server-to-server as `purchase_code` to
+   `POST /api/v1/licences/activate/`. The remaining product code, customer email,
+   domain, installation UUID, app version and environment fields are unchanged.
+3. An exact key match grants an **Owner demo** entitlement and returns a normal
+   Ed25519-signed activation token without calling Envato. The author database
+   records `verification_source=owner_demo`; it does not claim an Envato sale.
+4. Domain/installation binding, activation limits, staging rules, throttling,
+   expiry and revocation still apply. For several owned demo sites set the
+   product's production activation limit accordingly in the owner console.
+5. Removing or rotating the key blocks old demo activations from renewing tokens,
+   transferring or accessing update downloads. Existing signed offline tokens
+   remain valid until their signed grace expires; deactivation remains available.
+
+Demo grants do not include paid Envato support. Support-window refresh never
+contacts Envato for demo records. Regular purchases still require the real item
+ID and `ENVATO_AUTHOR_TOKEN`; unmatched codes follow the existing verification.
+The public buyer form also recognizes the owner key without sending it to Envato,
+but tokens are still issued only by installation activation.
+
+Apply the included licence-server migration before using this option:
+
+```sh
+python manage.py migrate
+```
+
+## API
+
+All paths below are under `/api/v1/licences/`:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | activate/ | Verify purchase and register domain/installation |
+| POST | validate/ | Validate active record and refresh signed token |
+| POST | deactivate/ | Release an activation |
+| POST | transfer/ | Transfer an eligible production activation |
+| POST | releases/check/ | Check eligible release metadata |
+| GET | releases/download/<signed>/ | Resolve short-lived download link |
+
+Owner-only management APIs live under `/api/v1/admin/licensing/`. The same
+database powers the owner website and APIs. Purchase verification contacts
+Envato server-side using the author's token. Keys and credentials never go to
+buyer browser JavaScript.
+
+## Pending production setup
+
+The public licence domain and actual CodeCanyon item ID are not final yet.
+Real purchase verification requires `ENVATO_AUTHOR_TOKEN` in this project's
+private `.env` and the actual item registered in the owner console. Missing
+setup is displayed; no fake item ID or successful purchase is seeded. Owner
+demo-only activation can instead use the explicitly configured key above.
+
+When the domain is chosen:
+
+1. Deploy behind HTTPS with `DJANGO_DEBUG=false`, configured hosts/trusted
+   origins, secure cookies and a restricted MySQL user/Redis service.
+2. Set `LICENSE_SERVER_URL=https://YOUR-DOMAIN/api/v1/licences` and the author
+   token; restart this service. Keep private signing/encryption/hash keys stable.
+3. Download the public client configuration from the owner console and include
+   it in the buyer release. Buyer servers use `LICENSE_SERVER_ROLE=customer`.
+4. Run real Envato-backed activation/validation acceptance with a valid purchase.
+
+For production, collect static assets and serve them through the reverse proxy:
+
+```sh
+python manage.py collectstatic --noinput
+python manage.py check --deploy
+gunicorn config.wsgi:application --bind 127.0.0.1:8001 --workers 2
+```
+
+Protect owner access, back up this separate database and the private keys, and
+monitor the API. Default signed grace is seven days from successful validation;
+offline revocation is not instantaneous. Existing domain-registration/grace
+rules are preserved; this project does not claim domain-ownership proof or
+automatic recovery of an expired buyer token.
+
+Automatic OTA installation and native mobile applications are not included.
