@@ -2,6 +2,7 @@ import os
 import uuid
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -60,22 +61,59 @@ TEMPLATES = [
         },
     }
 ]
-DATABASES = {
-    "default": {
-        "ENGINE": "config.db.backends.mysql",
+DATABASE_ENGINES = {
+    "mysql": "config.db.backends.mysql",
+    "django.db.backends.mysql": "config.db.backends.mysql",
+    "config.db.backends.mysql": "config.db.backends.mysql",
+    "postgres": "django.db.backends.postgresql",
+    "postgresql": "django.db.backends.postgresql",
+    "django.db.backends.postgresql": "django.db.backends.postgresql",
+}
+database_url = env("DATABASE_URL")
+if database_url:
+    try:
+        database = dj_database_url.parse(
+            database_url, conn_max_age=60, conn_health_checks=True
+        )
+    except (ValueError, TypeError):
+        # Do not include a URL containing database credentials in error messages.
+        raise ImproperlyConfigured(
+            "DATABASE_URL must be a valid MySQL or PostgreSQL connection URL."
+        ) from None
+    engine = DATABASE_ENGINES.get(database["ENGINE"])
+else:
+    engine = DATABASE_ENGINES.get(env("DB_ENGINE", "mysql").lower())
+    database = {
         "NAME": env("DB_NAME", "animorax_licensing"),
         "USER": env("DB_USER"),
         "PASSWORD": env("DB_PASSWORD"),
         "HOST": env("DB_HOST", "127.0.0.1"),
-        "PORT": env("DB_PORT", "3306"),
+        "PORT": env(
+            "DB_PORT", "5432" if engine == "django.db.backends.postgresql" else "3306"
+        ),
         "CONN_MAX_AGE": 60,
-        "OPTIONS": {
-            "charset": "utf8mb4",
-            "isolation_level": "read committed",
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY', default_storage_engine=INNODB",
-        },
+        "CONN_HEALTH_CHECKS": True,
     }
-}
+if not engine:
+    raise ImproperlyConfigured("Select MySQL or PostgreSQL using DB_ENGINE or DATABASE_URL.")
+database["ENGINE"] = engine
+options = database.setdefault("OPTIONS", {})
+if engine == "config.db.backends.mysql":
+    options.update(
+        charset="utf8mb4",
+        isolation_level="read committed",
+        init_command=(
+            "SET sql_mode='STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,"
+            "NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY', default_storage_engine=INNODB"
+        ),
+    )
+else:
+    sslmode = options.get("sslmode") or env("DB_SSLMODE")
+    if sslmode:
+        if sslmode not in {"disable", "allow", "prefer", "require", "verify-ca", "verify-full"}:
+            raise ImproperlyConfigured("DB_SSLMODE or URL sslmode is invalid.")
+        options["sslmode"] = sslmode
+DATABASES = {"default": database}
 REDIS_URL = env("REDIS_URL")
 CACHES = {
     "default": {

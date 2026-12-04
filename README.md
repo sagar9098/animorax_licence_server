@@ -1,6 +1,6 @@
 # AnimoraX Licence Website & API
 
-Independent author/buyer website with its own Django REST backend, MySQL
+Independent author/buyer website with its own Django REST backend, MySQL or PostgreSQL
 database, owner accounts and Ed25519 keys. It does not import or run the
 marketplace backend or frontend.
 
@@ -36,8 +36,8 @@ client.env.example                 Public buyer configuration only
 
 ## Install and run independently
 
-Python 3.12+, MySQL 8.0.16+ with InnoDB/utf8mb4, and Redis are required for
-production. No Next.js/Node build is needed; Django renders the website.
+Python 3.12+, either MySQL 8.0.16+ (InnoDB/utf8mb4) or PostgreSQL 14+, and Redis
+are required for production. No Next.js/Node build is needed; Django renders the website.
 
 ```sh
 python -m venv .venv
@@ -46,12 +46,51 @@ python -m pip install -r requirements.txt
 ```
 
 Copy `.env.example` to `.env` for a fresh deployment. Configure a unique Django
-secret of at least 50 characters, separate MySQL database/user, Redis and hosts.
+secret of at least 50 characters, a separate database/user, Redis and hosts.
 This author project already has a generated public key: securely provision its
 matching private signing key and original purchase encryption/hash keys from
 the author's private environment before running the setup command. Never
 generate replacement keys merely because the deployment is on another host.
 Use `DJANGO_DEBUG=true` only for local loopback development.
+
+### Database choice
+
+The independent licence server supports both databases. The marketplace product
+continues to use its existing database configuration.
+
+For a hosted PostgreSQL database, set the provider's complete connection URL:
+
+```dotenv
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+```
+
+`DATABASE_URL` overrides `DB_ENGINE`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`
+and `DB_PASSWORD`. Percent-encode special characters in URL credentials. Use
+your provider's TLS requirements; `verify-full` also requires the appropriate
+trusted certificate and matching hostname.
+
+Alternatively, configure PostgreSQL using separate variables:
+
+```dotenv
+DATABASE_URL=
+DB_ENGINE=postgresql
+DB_HOST=your-postgres-host
+DB_PORT=5432
+DB_NAME=your-licence-database
+DB_USER=your-database-user
+DB_PASSWORD=your-database-password
+DB_SSLMODE=require
+```
+
+For the existing MySQL configuration leave `DATABASE_URL` blank and keep
+`DB_ENGINE=mysql`, `DB_PORT=3306`. MySQL-specific SQL modes/options are applied
+only to MySQL. PostgreSQL uses Django's native backend, Psycopg 3 and native
+conditional unique constraints. The existing migrations are used for both.
+
+Run `python manage.py migrate --noinput` on a fresh database. Changing the
+connection does not copy existing owner accounts, activations or audit records;
+migrating existing data between engines is a separate operation. Preserve the
+original signing/encryption/hash keys when moving an existing installation.
 
 ```sh
 python manage.py migrate
