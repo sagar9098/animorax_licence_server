@@ -185,23 +185,57 @@ buyer browser JavaScript.
 
 ## Pending production setup
 
-The public licence domain and actual CodeCanyon item ID are not final yet.
+The deployed licence website is https://animorax-licence-server.onrender.com/.
+Register the actual CodeCanyon item ID when the marketplace listing is available.
 Real purchase verification requires `ENVATO_AUTHOR_TOKEN` in this project's
 private `.env` and the actual item registered in the owner console. Missing
 setup is displayed; no fake item ID or successful purchase is seeded. Owner
 demo-only activation can instead use the explicitly configured key above.
 
-When the domain is chosen:
+For the hosted deployment or a future custom domain:
 
 1. Deploy behind HTTPS with `DJANGO_DEBUG=false`, configured hosts/trusted
-   origins, secure cookies and a restricted MySQL user/Redis service.
+   origins, secure cookies and a restricted database user/Redis service.
 2. Set `LICENSE_SERVER_URL=https://YOUR-DOMAIN/api/v1/licences` and the author
    token; restart this service. Keep private signing/encryption/hash keys stable.
 3. Download the public client configuration from the owner console and include
    it in the buyer release. Buyer servers use `LICENSE_SERVER_ROLE=customer`.
 4. Run real Envato-backed activation/validation acceptance with a valid purchase.
 
-For production, collect static assets and serve them through the reverse proxy:
+Production serves collected CSS and other public static assets through WhiteNoise,
+including compressed files and hashed filenames. A separate static-file server is
+not required. Run `collectstatic` during every deployment build; private `.env`,
+signing keys and database files are not static assets.
+
+For Render, use these commands from the repository root:
+
+Build:
+
+```sh
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+```
+
+Start:
+
+```sh
+gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8001} --workers 2
+```
+
+Configure the web service's Render environment separately from your local `.env`:
+
+```dotenv
+DJANGO_DEBUG=false
+DJANGO_ALLOWED_HOSTS=animorax-licence-server.onrender.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://animorax-licence-server.onrender.com
+DJANGO_TRUST_PROXY_SSL_HEADER=true
+LICENSE_SERVER_URL=https://animorax-licence-server.onrender.com/api/v1/licences
+```
+
+Supply the real database/Redis URLs and stable private keys through Render's
+environment settings. If `/static/licensing/portal.css` returns 404, verify that
+the deployed commit includes WhiteNoise and the build ran `collectstatic`.
+
+For a server managed directly behind your HTTPS reverse proxy:
 
 ```sh
 python manage.py collectstatic --noinput
