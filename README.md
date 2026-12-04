@@ -208,7 +208,7 @@ buyer browser JavaScript.
 
 ## Pending production setup
 
-The deployed licence website is https://animorax-licence-server.onrender.com/.
+The primary licence website is https://licence.indorefreelancer.in/.
 Register the actual CodeCanyon item ID when the marketplace listing is available.
 Real purchase verification requires `ENVATO_AUTHOR_TOKEN` in this project's
 private `.env` and the actual item registered in the owner console. Missing
@@ -248,10 +248,10 @@ Configure the web service's Render environment separately from your local `.env`
 
 ```dotenv
 DJANGO_DEBUG=false
-DJANGO_ALLOWED_HOSTS=animorax-licence-server.onrender.com
-DJANGO_CSRF_TRUSTED_ORIGINS=https://animorax-licence-server.onrender.com
+DJANGO_ALLOWED_HOSTS=licence.indorefreelancer.in,animorax-licence-server.onrender.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://licence.indorefreelancer.in,https://animorax-licence-server.onrender.com
 DJANGO_TRUST_PROXY_SSL_HEADER=true
-LICENSE_SERVER_URL=https://animorax-licence-server.onrender.com/api/v1/licences
+LICENSE_SERVER_URL=https://licence.indorefreelancer.in/api/v1/licences
 ```
 
 Supply the real database/Redis URLs and stable private keys through Render's
