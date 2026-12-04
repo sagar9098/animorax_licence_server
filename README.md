@@ -102,29 +102,6 @@ python manage.py runserver 127.0.0.1:8001 --noreload
 Use an email address as the owner's **username** so it matches the website's
 email login field. Only active Super Admin accounts can use the owner console.
 
-### First owner without shell access
-
-For Render Free or another non-interactive deployment, set these private service
-environment variables:
-
-```dotenv
-DJANGO_SUPERUSER_USERNAME=owner@example.com
-DJANGO_SUPERUSER_EMAIL=owner@example.com
-DJANGO_SUPERUSER_PASSWORD=YOUR_OWN_STRONG_PASSWORD
-```
-
-Run `python manage.py bootstrap_owner` after migrations in the build command below.
-It creates only the first owner, validates the username/password and never prints
-credentials. If any owner already exists it leaves all accounts and passwords
-unchanged, so repeated deploys do not fail because of a duplicate owner. It refuses
-to promote an existing normal account or reset its password. Blank variables skip
-bootstrap. After the first successful login, remove all three bootstrap variables
-from Render; keep the command in the build so future deploys can still run safely.
-
-Do not put interactive `createsuperuser` in the web-service Start Command. That
-command waits for input and prevents Gunicorn from starting. Bootstrap is a CLI
-deployment command; it does not add a public account-creation endpoint.
-
 The current workspace already contains generated keys in its private `.env`.
 Do not copy, print or commit that file. The key setup command preserves existing
 keys and refuses to replace a public key whose matching private key is missing.
@@ -235,7 +212,7 @@ For Render, use these commands from the repository root:
 Build:
 
 ```sh
-pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py bootstrap_owner
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
 ```
 
 Start:
