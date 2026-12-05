@@ -144,12 +144,24 @@ keys and refuses to replace a public key whose matching private key is missing.
 - Client setup exports the public PEM and buyer environment fragment.
 - Owner login is rate limited. Forms use CSRF; responses are private/no-store
   with a restrictive CSP. The interface adapts to mobile and light/dark modes.
-- Public documentation at `/documentation-animorax` includes 20 guides and 20
+- Public documentation at `/documentation-animorax` includes 27 guides and 20
   screenshots with arrows, boxes and click-to-enlarge explanations. Covers
   first-run setup, configuration, admin/seller/customer flows, themes, payment,
   shipping, storage, database, API, integrations, activation and deployment.
   No sign-in, purchase code, database or Redis lookup is required to read it.
   Only explicitly listed guide pages are served; there is no arbitrary file browser.
+
+Direct setup manuals under `/documentation-animorax/`:
+
+- `environment-reference`: all 185 backend and 13 frontend example keys, required/
+  conditional/optional status, value sources and hosting placement.
+- `ai-setup`, `payment-setup`, `shipping-setup`, `smtp-setup`, `firebase-setup`.
+- `otp-setup`, `social-login`, `recaptcha-setup` and the `integrations` hub.
+
+These manuals use sanitized source examples, provider documentation links and
+existing annotated screenshots. The installer guide describes the current
+four-step, database-guarded flow without a private setup key. The public guides
+remain independent of owner login, the licence database and Redis availability.
 
 ### Author sign-in security
 

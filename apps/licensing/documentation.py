@@ -25,6 +25,13 @@ PAGES = frozenset(
         "credits",
         "licence-activation",
         "integrations",
+        "environment-reference",
+        "ai-setup",
+        "smtp-setup",
+        "firebase-setup",
+        "otp-setup",
+        "social-login",
+        "recaptcha-setup",
         "maintenance",
     }
 )
@@ -35,7 +42,7 @@ def guide(request, page="index"):
     if page not in PAGES:
         raise Http404
     # No login, licence, database, session or Redis lookup is needed for a manual.
-    response = render(request, f"licensing/documentation/{page}.html")
+    response = render(request, f"licensing/documentation/{page}.html", {"doc_page": page})
     response["Cache-Control"] = "public, max-age=300"
     response["Content-Security-Policy"] = (
         "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "

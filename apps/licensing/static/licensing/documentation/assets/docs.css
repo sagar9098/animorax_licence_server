@@ -2,3 +2,5 @@
 :focus-visible{outline:3px solid #146859;outline-offset:4px}.public-docs-note{margin:18px 0 0;font-size:13px;color:#536571}.sidebar nav a:hover{background:#e5efec}.toolbar{flex-wrap:wrap}img{max-width:100%}pre{max-width:100%}td{overflow-wrap:anywhere}
 @media(prefers-color-scheme:dark){body{background:#121b21;color:#edf1f4}a{color:#89dac5}.sidebar{background:#19252d;border-color:#34444d}.sidebar nav a{color:#d2dde3}.sidebar nav a[aria-current],.sidebar nav a:hover{background:#29443d;color:#b6efdf}.version,.lead,.public-docs-note,figcaption,footer{color:#b4c3cc}header,footer,th,td{border-color:#34444d}pre,th{background:#1c2b34;border-color:#34444d}.note{background:#1c342c;border-color:#518878}.toolbar button,.modal-close{background:#22363f;color:#edf1f4;border-color:#526a74}:focus-visible{outline-color:#89dac5}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+td code{overflow-wrap:anywhere;white-space:normal}table th{position:static}
