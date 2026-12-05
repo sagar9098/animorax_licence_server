@@ -1,3 +1,5 @@
+import logging
+
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from drf_spectacular.utils import extend_schema
@@ -48,6 +50,11 @@ from .services import (
 
 def _license_error(error):
     if isinstance(error, LicenseConfigurationError):
+        # Configuration errors contain fixed operator instructions, not purchase
+        # codes or credential values. Keep details in private deployment logs.
+        logging.getLogger("licensing.configuration").error(
+            "Licence activation configuration error: %s", error
+        )
         exception = APIException("The license service is temporarily unavailable.")
         exception.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
         raise exception from error
