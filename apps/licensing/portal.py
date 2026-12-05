@@ -1,5 +1,6 @@
 """Private author console. Uses existing purchase verification and token services."""
 
+import hashlib
 import uuid
 from datetime import UTC, datetime
 from functools import wraps
