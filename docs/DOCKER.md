@@ -128,6 +128,14 @@ Dockerfile does not change an existing service's runtime selection.
 | New route 404 after push | Confirm Render deployed the expected licence-server commit |
 
 ClamAV settings belong to the ecommerce backend, not this licence service.
+The author licence-server never requires a scanner. In the buyer's core backend,
+ClamAV remains recommended (`MEDIA_SCANNER_BACKEND=clamav`); native Local/S3/
+Cloudinary uploads may explicitly use `MEDIA_SCANNER_BACKEND=none`. In that mode
+ordinary file validation remains, but antivirus scanning does not occur and
+CLAMAV_HOST/CLAMAV_PORT are ignored. The buyer setup helper starts the optional
+`antivirus` Compose profile only when clamav is selected. See the public
+[storage guide](https://licence.indorefreelancer.in/documentation-animorax/storage-guide)
+and [environment reference](https://licence.indorefreelancer.in/documentation-animorax/environment-reference).
 Back up the separate licensing database and original secrets. Container-local
 files are ephemeral; purchase/activation records live in the external database.
 Private signing keys remain in secret management, not in static assets.

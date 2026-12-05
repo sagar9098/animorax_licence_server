@@ -182,6 +182,17 @@ Author sessions expire after eight hours and use browser-session cookies; HTTPS
 secure, HttpOnly and SameSite cookie controls apply in production. Django rotates
 the session and CSRF token at login; logout requires POST with CSRF.
 
+### Optional antivirus in buyer installations
+
+The author licence-server itself does not use ClamAV and has no scanner env keys.
+On the separate ecommerce backend, `MEDIA_SCANNER_BACKEND=clamav` is recommended
+and the production default. A buyer using Local/S3/Cloudinary may explicitly set
+`MEDIA_SCANNER_BACKEND=none`; file type/size/signature/ownership validation stays,
+but antivirus is disabled. ClamAV host/port are ignored in this mode. The buyer
+Compose helper chooses the optional `antivirus` profile from that setting.
+The legacy custom_http storage bridge still requires remote verification.
+See the public storage, Docker and environment guides for exact steps.
+
 ### Public documentation deployment
 
 Production URL: `https://licence.indorefreelancer.in/documentation-animorax`.
