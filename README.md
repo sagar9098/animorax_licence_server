@@ -124,6 +124,20 @@ to promote an existing normal account or reset its password. Blank variables ski
 bootstrap. After the first successful login, remove all three bootstrap variables
 from Render; keep the command in the build so future deploys can still run safely.
 
+### Forgotten owner password (Render without shell access)
+
+Set private `DJANGO_SUPERUSER_USERNAME` to the existing owner's username and
+`DJANGO_SUPERUSER_PASSWORD` to a new strong password. The explicit command
+`python manage.py reset_owner_password` updates only one matching active
+superuser; it never creates or promotes an account or prints credentials.
+
+For Docker, temporarily set Docker Command to `sh /app/ops/reset-owner-start.sh`
+and deploy the latest commit. For Python runtime, temporarily prepend
+`python manage.py reset_owner_password &&` to the existing Start Command.
+After the log says `Owner password reset`, sign in, remove these two recovery
+environment variables and restore the previous start command before redeploying.
+Do not leave the recovery command in routine startup.
+
 Do not put interactive `createsuperuser` in the web-service Start Command. That
 command waits for input and prevents Gunicorn from starting. Bootstrap is a CLI
 deployment command; it does not add a public account-creation endpoint.
