@@ -20,6 +20,7 @@ PAGES = frozenset(
         "database-guide",
         "api-reference",
         "deployment",
+        "docker-guide",
         "troubleshooting",
         "credits",
         "licence-activation",

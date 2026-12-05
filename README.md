@@ -10,6 +10,8 @@ Working directory: `AnimoraX/license-server/`.
 
 - Buyer purchase verification: http://127.0.0.1:8001/
 - Public setup/user documentation: http://127.0.0.1:8001/documentation-animorax
+- Public Docker guide: http://127.0.0.1:8001/documentation-animorax/docker-guide
+- Documentation shortcut: http://127.0.0.1:8001/documents
 - Owner console: http://127.0.0.1:8001/licensing/
 - API base: http://127.0.0.1:8001/api/v1/licences/
 - Liveness: http://127.0.0.1:8001/health/
@@ -142,7 +144,7 @@ keys and refuses to replace a public key whose matching private key is missing.
 - Client setup exports the public PEM and buyer environment fragment.
 - Owner login is rate limited. Forms use CSRF; responses are private/no-store
   with a restrictive CSP. The interface adapts to mobile and light/dark modes.
-- Public documentation at `/documentation-animorax` includes 19 guides and 20
+- Public documentation at `/documentation-animorax` includes 20 guides and 20
   screenshots with arrows, boxes and click-to-enlarge explanations. Covers
   first-run setup, configuration, admin/seller/customer flows, themes, payment,
   shipping, storage, database, API, integrations, activation and deployment.
@@ -267,7 +269,13 @@ including compressed files and hashed filenames. A separate static-file server i
 not required. Run `collectstatic` during every deployment build; private `.env`,
 signing keys and database files are not static assets.
 
-For Render, use these commands from the repository root:
+For this licence server's **Docker** build/deployment, use [docs/DOCKER.md](docs/DOCKER.md).
+It covers the included Dockerfile, database/Redis settings, existing author keys,
+owner bootstrap, WhiteNoise assets and Render Docker commands. No ClamAV service
+is required by this independent licence website. Buyer ecommerce Docker steps
+are public at `/documentation-animorax/docker-guide`.
+
+For Render's **Python runtime**, use these commands from the repository root:
 
 Build:
 

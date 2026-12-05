@@ -1,10 +1,13 @@
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 from apps.licensing import buyer, documentation
 
 urlpatterns = [
+    path("documents", RedirectView.as_view(pattern_name="documentation", permanent=False)),
+    path("documents/", RedirectView.as_view(pattern_name="documentation", permanent=False)),
     path("documentation-animorax", documentation.guide, name="documentation"),
     path("documentation-animorax/", documentation.guide, name="documentation-slash"),
     path("documentation-animorax/<slug:page>", documentation.guide, name="documentation-page"),

@@ -5,3 +5,17 @@ __pycache__
 staticfiles
 *.log
 *.sql
+venv
+.pytest_cache
+.ruff_cache
+*.py[cod]
+*.dump
+*.bak
+*.sqlite3
+*.key
+*.pem
+!apps/licensing/author-public.pem
+*.p12
+*.pfx
+secrets
+backups
