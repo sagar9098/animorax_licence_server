@@ -24787,16 +24787,6 @@
                             "schema": {
                                 "$ref": "#/components/schemas/Setup"
                             }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Setup"
-                            }
-                        },
-                        "multipart/form-data": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Setup"
-                            }
                         }
                     },
                     "required": true
@@ -24852,9 +24842,6 @@
                 "operationId": "install_status_retrieve",
                 "tags": [
                     "install"
-                ],
-                "security": [
-                    {}
                 ],
                 "responses": {
                     "200": {

@@ -2,6 +2,8 @@
 pip install -r requirements/production.txt
 # Set DJANGO_SETTINGS_MODULE=config.settings.production in the service environment
 python manage.py migrate --noinput --settings=config.settings.production
+python manage.py prepare_installation --if-new --settings=config.settings.production
+# Fresh stores only: copy the key printed above; valid 24 hours.
 python manage.py collectstatic --noinput --settings=config.settings.production
 gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2
 

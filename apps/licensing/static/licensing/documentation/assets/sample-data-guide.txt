@@ -63,3 +63,5 @@ On PowerShell, run `Get-Content ../database/seed/bootstrap_catalogue.py | python
 instead of shell input redirection. Bootstrap only on a fresh development catalogue;
 it refuses to merge unrelated products. It uses the existing seed methods, product
 variant service and inventory ledger for the initial fixture prerequisites.
+
+The generated installer key expires 24 hours from generation. Copy only its terminal output line into frontend /install > Private setup key, then Verify setup key. Completing setup immediately closes installer access. See setup-key.html in the buyer documentation or /documentation-animorax/setup-key online.

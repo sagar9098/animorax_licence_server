@@ -144,7 +144,7 @@ keys and refuses to replace a public key whose matching private key is missing.
 - Client setup exports the public PEM and buyer environment fragment.
 - Owner login is rate limited. Forms use CSRF; responses are private/no-store
   with a restrictive CSP. The interface adapts to mobile and light/dark modes.
-- Public documentation at `/documentation-animorax` includes 27 guides and 20
+- Public documentation at `/documentation-animorax` includes 28 guides and 20
   screenshots with arrows, boxes and click-to-enlarge explanations. Covers
   first-run setup, configuration, admin/seller/customer flows, themes, payment,
   shipping, storage, database, API, integrations, activation and deployment.
@@ -160,7 +160,7 @@ Direct setup manuals under `/documentation-animorax/`:
 
 These manuals use sanitized source examples, provider documentation links and
 existing annotated screenshots. The installer guide describes the current
-four-step, database-guarded flow without a private setup key. The public guides
+private setup-key gate followed by the current four-step, database-guarded flow. The key expires 24 hours from generation and immediately stops authorizing setup after completion. See `/documentation-animorax/setup-key` for exact manual, Docker and Render copy/regeneration steps. The public guides
 remain independent of owner login, the licence database and Redis availability.
 
 ### Author sign-in security

@@ -9,6 +9,7 @@ PAGES = frozenset(
         "index",
         "installation",
         "installer-guide",
+        "setup-key",
         "configuration",
         "admin-guide",
         "seller-guide",
