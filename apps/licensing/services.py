@@ -28,6 +28,7 @@ from .models import (
     LicenseProduct,
     LicensePurchase,
     LicenseRelease,
+    LicenceEmailDelivery,
 )
 from .owner_demo import is_owner_demo_key, require_active_demo, require_demo_product
 from .providers import get_sale_verifier
@@ -305,6 +306,9 @@ def issue_purchase(*, product, platform, customer_email, order_reference, actor,
         purchased_at=now, last_verified_at=now, supported_until=supported_until,
     )
     _audit(LicenseAuditEvent.Action.ACTIVATE, metadata={"operation": "issue_purchase", "purchase_id": str(purchase.pk), "platform": platform.code, "actor_id": str(actor.pk)})
+    delivery = LicenceEmailDelivery.objects.create(purchase_id=purchase.pk)
+    from .licence_mail import deliver_licence
+    transaction.on_commit(lambda: deliver_licence(delivery.pk), robust=True)
     return purchase, code
 
 

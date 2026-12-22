@@ -47,7 +47,9 @@ class LicensePurchase(models.Model):
     product = models.ForeignKey(
         LicenseProduct, on_delete=models.PROTECT, related_name="purchases"
     )
-    platform = models.ForeignKey(SellingPlatform, null=True, blank=True, on_delete=models.PROTECT)
+    platform = models.ForeignKey(
+        SellingPlatform, null=True, blank=True, on_delete=models.PROTECT
+    )
     order_reference = models.CharField(max_length=160, blank=True)
     purchase_code_hash = models.CharField(max_length=64, unique=True)
     encrypted_purchase_code = models.TextField()
@@ -68,6 +70,20 @@ class LicensePurchase(models.Model):
 
     class Meta:
         ordering = ("-purchased_at",)
+
+
+class LicenceEmailDelivery(models.Model):
+    purchase = models.OneToOneField(
+        LicensePurchase, on_delete=models.PROTECT, related_name="email_delivery"
+    )
+    status = models.CharField(
+        max_length=12,
+        default="pending",
+        choices=[("pending", "Pending"), ("sent", "Sent"), ("failed", "Failed")],
+    )
+    attempts = models.PositiveIntegerField(default=0)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
 
 class LicenseActivation(models.Model):
