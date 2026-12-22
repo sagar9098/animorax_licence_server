@@ -28,15 +28,27 @@ class LicenseProduct(models.Model):
         return self.name
 
 
+class SellingPlatform(models.Model):
+    code = models.SlugField(max_length=64, unique=True)
+    name = models.CharField(max_length=120)
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
 class LicensePurchase(models.Model):
     class VerificationSource(models.TextChoices):
         ENVATO = "envato", "Envato purchase"
         OWNER_DEMO = "owner_demo", "Owner demo grant"
+        ISSUED = "issued", "Author-issued licence"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     product = models.ForeignKey(
         LicenseProduct, on_delete=models.PROTECT, related_name="purchases"
     )
+    platform = models.ForeignKey(SellingPlatform, null=True, blank=True, on_delete=models.PROTECT)
+    order_reference = models.CharField(max_length=160, blank=True)
     purchase_code_hash = models.CharField(max_length=64, unique=True)
     encrypted_purchase_code = models.TextField()
     buyer_username = models.CharField(max_length=160, blank=True)

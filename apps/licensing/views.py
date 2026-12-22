@@ -23,6 +23,7 @@ from .models import (
     LicenseAuditEvent,
     LicenseProduct,
     LicenseRelease,
+    SellingPlatform,
 )
 from .serializers import (
     ActivateLicenseSerializer,
@@ -60,6 +61,13 @@ class PublicLicenseView(APIView):
     authentication_classes = ()
     permission_classes = (AllowAny,)
     throttle_classes = (ScopedRateThrottle,)
+
+
+class SellingPlatformsView(PublicLicenseView):
+    throttle_scope = "licence_activate"
+
+    def post(self, request):
+        return Response({"status": "success", "data": {"platforms": [{"code": "envato", "name": "CodeCanyon / Envato"}] + list(SellingPlatform.objects.filter(is_active=True).exclude(code="envato").values("code", "name"))}})
 
 
 class ActivateLicenseView(PublicLicenseView):

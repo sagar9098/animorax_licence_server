@@ -13,6 +13,7 @@ PURCHASE_CODE_PATTERN = (
 
 
 class ActivateLicenseSerializer(serializers.Serializer):
+    platform_code = serializers.SlugField(max_length=64, default="envato")
     product_code = serializers.SlugField(max_length=64)
     # Reject malformed codes locally instead of spending Envato API quota.
     purchase_code = serializers.RegexField(

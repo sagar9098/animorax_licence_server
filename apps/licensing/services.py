@@ -85,6 +85,7 @@ def activate_license(
     environment,
     ip=None,
     verifier=None,
+    platform_code="envato",
 ):
     product = (
         LicenseProduct.objects.select_for_update()
@@ -99,7 +100,16 @@ def activate_license(
     purchase_code = normalize_purchase_code(purchase_code)
     now = timezone.now()
     digest = purchase_code_hash(purchase_code)
-    if is_owner_demo_key(purchase_code):
+    issued = LicensePurchase.objects.select_for_update().select_related("platform").filter(purchase_code_hash=digest, verification_source=LicensePurchase.VerificationSource.ISSUED).first()
+    if issued:
+        if issued.is_revoked or issued.product_id != product.id or not issued.platform or not issued.platform.is_active or issued.platform.code != platform_code or issued.customer_email.casefold() != customer_email.casefold():
+            raise LicenseVerificationError("The licence, platform, product or buyer email does not match.")
+        source = LicensePurchase.VerificationSource.ISSUED
+        buyer_username, license_type = issued.buyer_username, issued.license_type
+        purchased_at, supported_until = issued.purchased_at, issued.supported_until
+    elif platform_code != "envato":
+        raise LicenseVerificationError("No issued licence matches this purchase platform.")
+    elif is_owner_demo_key(purchase_code):
         require_demo_product(product)
         source = LicensePurchase.VerificationSource.OWNER_DEMO
         buyer_username = "Owner demo"
@@ -276,7 +286,26 @@ def _active_activation(
         raise LicenseTokenError("The license token is no longer active.")
     if not allow_disabled_demo:
         require_active_demo(activation.purchase)
+        if activation.purchase.platform_id and not activation.purchase.platform.is_active:
+            raise LicenseEntitlementError("This purchase platform is disabled.")
     return activation, payload
+
+
+@transaction.atomic
+def issue_purchase(*, product, platform, customer_email, order_reference, actor, supported_until=None):
+    if settings.LICENSE_SERVER_ROLE != "author" or not actor.is_superuser or not product.is_active or not platform.is_active or platform.code == "envato":
+        raise LicenseEntitlementError("Only an author may issue licences for an active non-Envato platform.")
+    code = str(uuid.uuid4())
+    now = timezone.now()
+    purchase = LicensePurchase.objects.create(
+        product=product, platform=platform, customer_email=customer_email,
+        order_reference=order_reference, purchase_code_hash=purchase_code_hash(code),
+        encrypted_purchase_code=encrypt_purchase_code(code), license_type="Standard",
+        verification_source=LicensePurchase.VerificationSource.ISSUED,
+        purchased_at=now, last_verified_at=now, supported_until=supported_until,
+    )
+    _audit(LicenseAuditEvent.Action.ACTIVATE, metadata={"operation": "issue_purchase", "purchase_id": str(purchase.pk), "platform": platform.code, "actor_id": str(actor.pk)})
+    return purchase, code
 
 
 @transaction.atomic
@@ -381,7 +410,7 @@ def refresh_support_window(purchase, *, verifier=None):
     Envato is consulted at most once per LICENSE_SUPPORT_REFRESH_SECONDS per
     purchase. Envato outages keep the stored window instead of failing.
     """
-    if purchase.verification_source == LicensePurchase.VerificationSource.OWNER_DEMO:
+    if purchase.verification_source != LicensePurchase.VerificationSource.ENVATO:
         return purchase
     now = timezone.now()
     interval = timedelta(seconds=settings.LICENSE_SUPPORT_REFRESH_SECONDS)

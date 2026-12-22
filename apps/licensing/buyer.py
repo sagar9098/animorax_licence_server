@@ -7,13 +7,20 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
 from .exceptions import LicenseError
-from .models import LicenseAuditEvent, LicenseProduct
+from .models import LicenseAuditEvent, LicenseProduct, LicensePurchase, SellingPlatform
+from .crypto import purchase_code_hash
 from .owner_demo import is_owner_demo_key, require_demo_product
 from .portal import private_response
 from .providers import get_sale_verifier
 
 
 class BuyerVerificationForm(forms.Form):
+    platform = forms.ChoiceField(label="Purchase platform", required=False)
+    customer_email = forms.EmailField(required=False, label="Buyer email (required for issued licences)")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["platform"].choices = [("envato", "CodeCanyon / Envato")] + list(SellingPlatform.objects.filter(is_active=True).exclude(code="envato").values_list("code", "name"))
     product = forms.ModelChoiceField(
         queryset=LicenseProduct.objects.filter(is_active=True),
         empty_label="Choose your product",
@@ -24,7 +31,7 @@ class BuyerVerificationForm(forms.Form):
         widget=forms.PasswordInput(
             attrs={"autocomplete": "off", "spellcheck": "false"}
         ),
-        label="Envato purchase code",
+        label="Purchase / licence code",
     )
 
 
@@ -52,7 +59,15 @@ def verify_purchase(request):
             code = form.cleaned_data["purchase_code"].lower()
             product = form.cleaned_data["product"]
             try:
-                if is_owner_demo_key(code):
+                platform = form.cleaned_data.get("platform") or "envato"
+                issued = LicensePurchase.objects.select_related("platform").filter(purchase_code_hash=purchase_code_hash(code), verification_source="issued").first()
+                if issued:
+                    if issued.is_revoked or issued.product_id != product.pk or not issued.platform or not issued.platform.is_active or issued.platform.code != platform or issued.customer_email.casefold() != form.cleaned_data.get("customer_email", "").casefold():
+                        raise LicenseError("Purchase details do not match.")
+                    result = {"product": product.name, "buyer": "Verified buyer", "license": issued.license_type, "purchased_at": issued.purchased_at, "supported_until": issued.supported_until}
+                elif platform != "envato":
+                    raise LicenseError("No issued purchase found.")
+                elif is_owner_demo_key(code):
                     require_demo_product(product)
                     result = {
                         "product": product.name,

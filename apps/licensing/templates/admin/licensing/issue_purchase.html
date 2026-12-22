@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+{% if issued_code %}<div class="module"><h2>Licence issued</h2><p>Copy this code and deliver it securely to the buyer. Activation requires the selected platform, product and buyer email.</p><p><strong>{{ issued_code }}</strong></p><p><a href="{% url 'admin:licensing_issue_purchase' %}">Issue another licence</a></p></div>
+{% else %}<p>Create a selling platform first, then issue a licence only after confirming the sale. This does not verify payment with that platform.</p><form method="post">{% csrf_token %}<fieldset class="module aligned">{{ form.as_p }}</fieldset><div class="submit-row"><input type="submit" value="Generate licence code" class="default"></div></form>{% endif %}
+{% endblock %}
