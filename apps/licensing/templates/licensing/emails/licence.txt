@@ -10,6 +10,7 @@ Activation email: {{ purchase.customer_email }}
 Open your software's Admin > Licence page, select the purchase platform above, and enter this code with your activation email and installation domain.
 
 Keep this code private. Your domain and installation limits still apply.
+Licence expiry: {% if purchase.effective_expiry %}{{ purchase.effective_expiry|date:"c" }}{% else %}No expiry{% endif %}
 {% if purchase.supported_until %}Support expires: {{ purchase.supported_until|date:"c" }}{% endif %}
 
 Warm regards,

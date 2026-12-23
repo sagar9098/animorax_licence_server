@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 td code{overflow-wrap:anywhere;white-space:normal}table th{position:static}
+main{min-width:0}main :where(p,li,h1,h2,td){overflow-wrap:anywhere}
+.mobile-shot{max-width:360px;margin-inline:auto}

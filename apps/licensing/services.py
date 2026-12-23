@@ -23,15 +23,17 @@ from .exceptions import (
     LicenseVerificationError,
 )
 from .models import (
+    LicenceEmailDelivery,
     LicenseActivation,
     LicenseAuditEvent,
     LicenseProduct,
     LicensePurchase,
     LicenseRelease,
-    LicenceEmailDelivery,
+    SellingPlatform,
 )
 from .owner_demo import is_owner_demo_key, require_active_demo, require_demo_product
-from .providers import get_sale_verifier
+from .providers import GumroadSaleVerifier, get_sale_verifier
+from .purchase_codes import valid_purchase_code
 
 
 def _audit(
@@ -99,6 +101,8 @@ def activate_license(
         raise LicenseVerificationError("The product is not available for activation.")
     normalized = normalize_domain(domain, environment=environment)
     purchase_code = normalize_purchase_code(purchase_code)
+    if not valid_purchase_code(purchase_code, platform_code):
+        raise LicenseVerificationError("Enter a valid licence code for the selected platform.")
     now = timezone.now()
     digest = purchase_code_hash(purchase_code)
     issued = LicensePurchase.objects.select_for_update().select_related("platform").filter(purchase_code_hash=digest, verification_source=LicensePurchase.VerificationSource.ISSUED).first()
@@ -108,6 +112,18 @@ def activate_license(
         source = LicensePurchase.VerificationSource.ISSUED
         buyer_username, license_type = issued.buyer_username, issued.license_type
         purchased_at, supported_until = issued.purchased_at, issued.supported_until
+    elif platform_code == "gumroad":
+        platform = SellingPlatform.objects.filter(code="gumroad", is_active=True).first()
+        if not platform:
+            raise LicenseVerificationError("Gumroad purchases are not enabled.")
+        sale = (verifier or GumroadSaleVerifier()).verify(
+            purchase_code,
+            product_id=product.gumroad_product_id,
+            customer_email=customer_email,
+        )
+        source = LicensePurchase.VerificationSource.GUMROAD
+        buyer_username, license_type = "Gumroad buyer", "Gumroad licence"
+        purchased_at, supported_until = sale.purchased_at, None
     elif platform_code != "envato":
         raise LicenseVerificationError("No issued licence matches this purchase platform.")
     elif is_owner_demo_key(purchase_code):
@@ -154,6 +170,20 @@ def activate_license(
             "purchased_at": purchased_at,
             "supported_until": supported_until,
             "last_verified_at": now,
+            "platform": (
+                platform if source == LicensePurchase.VerificationSource.GUMROAD else None
+            ),
+            "order_reference": (
+                sale.order_reference
+                if source == LicensePurchase.VerificationSource.GUMROAD else ""
+            ),
+            "expires_at": (
+                purchased_at + timedelta(days=product.licence_validity_days)
+                if product.licence_validity_days else None
+            ),
+            "provider_expires_at": (
+                sale.expires_at if source == LicensePurchase.VerificationSource.GUMROAD else None
+            ),
         },
     )
     if (
@@ -163,6 +193,8 @@ def activate_license(
     ):
         raise LicenseVerificationError("The purchase is not eligible for activation.")
     if not created:
+        if source == LicensePurchase.VerificationSource.GUMROAD:
+            purchase.provider_expires_at = sale.expires_at
         purchase.customer_email = customer_email
         purchase.buyer_username = buyer_username
         purchase.license_type = license_type
@@ -176,8 +208,10 @@ def activate_license(
                 "supported_until",
                 "last_verified_at",
                 "updated_at",
+                "provider_expires_at",
             )
         )
+    _require_unexpired(purchase)
     installation_id = uuid.UUID(str(installation_id))
     existing = purchase.activations.filter(
         installation_id=installation_id,
@@ -289,21 +323,51 @@ def _active_activation(
         require_active_demo(activation.purchase)
         if activation.purchase.platform_id and not activation.purchase.platform.is_active:
             raise LicenseEntitlementError("This purchase platform is disabled.")
+        _refresh_gumroad_entitlement(activation.purchase)
+        _require_unexpired(activation.purchase)
     return activation, payload
 
 
+def _refresh_gumroad_entitlement(purchase):
+    if purchase.verification_source != LicensePurchase.VerificationSource.GUMROAD:
+        return
+    now = timezone.now()
+    provider_expired = purchase.provider_expires_at and purchase.provider_expires_at <= now
+    if not provider_expired and purchase.last_verified_at and now - purchase.last_verified_at < timedelta(minutes=10):
+        return
+    # Provider outages cannot mint a fresh token. The existing client grace policy remains unchanged.
+    sale = GumroadSaleVerifier().verify(
+        decrypt_purchase_code(purchase.encrypted_purchase_code),
+        product_id=purchase.product.gumroad_product_id,
+        customer_email=purchase.customer_email,
+    )
+    purchase.last_verified_at = now
+    purchase.provider_expires_at = sale.expires_at
+    purchase.save(update_fields=("last_verified_at", "provider_expires_at", "updated_at"))
+
+
+def _require_unexpired(purchase):
+    if purchase.effective_expiry and purchase.effective_expiry <= timezone.now():
+        raise LicenseEntitlementError("This licence has expired. Contact the seller to renew it.")
+
+
 @transaction.atomic
-def issue_purchase(*, product, platform, customer_email, order_reference, actor, supported_until=None):
+def issue_purchase(*, product, platform, customer_email, order_reference, actor, supported_until=None, expires_at=None):
     if settings.LICENSE_SERVER_ROLE != "author" or not actor.is_superuser or not product.is_active or not platform.is_active or platform.code == "envato":
         raise LicenseEntitlementError("Only an author may issue licences for an active non-Envato platform.")
     code = str(uuid.uuid4())
     now = timezone.now()
+    if expires_at and expires_at <= now:
+        raise LicenseEntitlementError("Choose an expiry in the future.")
+    if expires_at is None and product.licence_validity_days:
+        expires_at = now + timedelta(days=product.licence_validity_days)
     purchase = LicensePurchase.objects.create(
         product=product, platform=platform, customer_email=customer_email,
         order_reference=order_reference, purchase_code_hash=purchase_code_hash(code),
         encrypted_purchase_code=encrypt_purchase_code(code), license_type="Standard",
         verification_source=LicensePurchase.VerificationSource.ISSUED,
         purchased_at=now, last_verified_at=now, supported_until=supported_until,
+        expires_at=expires_at,
     )
     _audit(LicenseAuditEvent.Action.ACTIVATE, metadata={"operation": "issue_purchase", "purchase_id": str(purchase.pk), "platform": platform.code, "actor_id": str(actor.pk)})
     delivery = LicenceEmailDelivery.objects.create(purchase_id=purchase.pk)

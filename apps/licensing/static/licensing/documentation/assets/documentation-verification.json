@@ -1,0 +1,1426 @@
+{
+  "reviewed": "2026-12-22",
+  "pages": 33,
+  "viewports": [
+    390,
+    768,
+    1440
+  ],
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
+  "browserChecks": 198,
+  "localLinksChecked": 1278,
+  "errors": [],
+  "checks": [
+    {
+      "name": "admin-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 390,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "admin-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 768,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "admin-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 1440,
+      "colorScheme": "light",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "admin-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 390,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "admin-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 768,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "admin-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ai-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "android-publishing.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "api-reference.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "configuration.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "credits.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "customer-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "database-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "deployment.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "docker-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "environment-reference.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-mobile.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "firebase-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "index.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installation.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "installer-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "integrations.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "ios-publishing.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "licence-activation.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "maintenance.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "mobile-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "otp-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "payment-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "recaptcha-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "release-checklist.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "seller-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "setup-key.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "shipping-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "smtp-setup.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "social-login.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "storage-guide.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "theme-customization.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    },
+    {
+      "name": "troubleshooting.html",
+      "width": 1440,
+      "colorScheme": "dark",
+      "overflow": false,
+      "brokenImages": 0
+    }
+  ],
+  "limits": [
+    "No production deployment or database writes",
+    "No real Firebase/APNs messages",
+    "No private signing keys generated",
+    "No Docker execution or iOS archive on this workstation",
+    "No Play/App Store upload"
+  ],
+  "serverChecks": {
+    "whitelistedGuideRenders": 33,
+    "unknownPage": "404",
+    "unsafeMethod": "405",
+    "CSPAndPublicCache": "passed",
+    "djangoSystemCheck": "passed",
+    "collectstaticDryRun": "passed",
+    "databaseWrites": false
+  },
+  "screenshotProvenance": {
+    "seller": "Current components with local synthetic fixtures, captured 2026-12-22",
+    "mobileGuides": "Rendered configuration reference, captured 2026-12-22",
+    "remainingScreenshots": "Earlier labelled illustrative demo captures",
+    "productionAdminData": "Not published"
+  }
+}

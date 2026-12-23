@@ -1,4 +1,4 @@
-{% extends "licensing/documentation/_base.html" %}{% load static %}{% block title %}Install AnimoraX | AnimoraX{% endblock %}{% block content %}<header><h1>Install AnimoraX</h1><p class="lead">Start the core backend and frontend, then complete the one-time wizard.</p><div class="toolbar"><button type="button" data-print>Print this guide</button><a href="/documentation-animorax/environment-reference">Environment reference</a></div><p class="public-docs-note">Public documentation / Updated 5 December 2026</p></header><section><h2>Requirements</h2><p>Python 3.12; Node 22.18+ in the Node 22 line; npm lockfile; MySQL 8.0.16+ with InnoDB/utf8mb4 or PostgreSQL 14+ with UTF-8; Redis. ClamAV is recommended for production uploads. Local/S3/Cloudinary can explicitly use MEDIA_SCANNER_BACKEND=none without antivirus; upload validation stays enabled. Docker/Compose is an optional deployment path, not an additional application requirement.</p></section><section><h2>1. Backend</h2><pre><code>cd backend
+{% extends "licensing/documentation/_base.html" %}{% load static %}{% block title %}Install AnimoraX | AnimoraX{% endblock %}{% block content %}<header><h1>Install AnimoraX</h1><p class="lead">Start the core backend and frontend, then complete the one-time wizard.</p><div class="toolbar"><button type="button" data-print>Print this guide</button><a href="/documentation-animorax/environment-reference">Environment reference</a></div><p class="public-docs-note">Public documentation / Source reviewed 22 December 2026</p></header><section><h2>Requirements</h2><p>Python 3.12; Node 22.18+ in the Node 22 line; npm lockfile; MySQL 8.0.16+ with InnoDB/utf8mb4 or PostgreSQL 14+ with UTF-8; Redis. ClamAV is recommended for production uploads. Local/S3/Cloudinary can explicitly use MEDIA_SCANNER_BACKEND=none without antivirus; upload validation stays enabled. Docker/Compose is an optional deployment path, not an additional application requirement.</p></section><section><h2>1. Backend</h2><pre><code>cd backend
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
@@ -7,7 +7,15 @@ pip install -r requirements/development.txt
 python manage.py migrate --noinput
 python manage.py prepare_installation
 # Copy the generated key line; it expires in 24 hours.
-python manage.py runserver 127.0.0.1:8000</code></pre><p>Create an empty database and dedicated user before migrating. Choose DATABASE_URL or separate DB_* fields. A populated DATABASE_URL overrides the separate fields. See the complete environment guide for required/conditional values and their source. For production use requirements/production.txt, production settings and a supervised WSGI service.</p></section><section><h2>2. Frontend</h2><pre><code>cd frontend
+python manage.py runserver 127.0.0.1:8000</code></pre><p>Create an empty database and dedicated user before migrating. Choose DATABASE_URL or separate DB_* fields. A populated DATABASE_URL overrides the separate fields. See the complete environment guide for required/conditional values and their source. For production use requirements/production.txt, production settings and a supervised WSGI service.</p></section><section><h2>Local development environment override</h2><p>The supplied backend environment example defaults to production. For a local-only HTTP run, explicitly set these values in your private development environment after copying the example:</p><pre><code>DJANGO_SETTINGS_MODULE=config.settings.development
+DJANGO_DEBUG=true
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+PUBLIC_SITE_URL=http://localhost:3000
+DJANGO_SECURE_SSL_REDIRECT=false
+DJANGO_SESSION_COOKIE_SECURE=false
+DJANGO_CSRF_COOKIE_SECURE=false
+MEDIA_STORAGE_BACKEND=local
+MEDIA_SCANNER_BACKEND=signature</code></pre><p>Keep real local database/Redis settings configured. Signature-only scanning is a development option, not the documented production antivirus setting. Never copy these HTTP/debug overrides to production. Set frontend COOKIE_SECURE=false locally; production remains HTTPS/secure.</p></section><section><h2>2. Frontend</h2><pre><code>cd frontend
 npm ci
 # Copy .env.example to .env.local and set:
 # API_URL=http://127.0.0.1:8000/api/v1

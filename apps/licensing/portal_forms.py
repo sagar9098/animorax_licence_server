@@ -32,6 +32,8 @@ class ProductForm(forms.ModelForm):
             "code",
             "name",
             "envato_item_id",
+            "gumroad_product_id",
+            "licence_validity_days",
             "current_version",
             "maximum_production_activations",
             "is_active",
@@ -41,11 +43,15 @@ class ProductForm(forms.ModelForm):
             "maximum_production_activations": "Production activation limit",
         }
         help_texts = {
+            "gumroad_product_id": "Optional. Copy the exact product_id from the Gumroad product's License key block, not its permalink.",
             "envato_item_id": (
                 "Optional for owner demos. A real item ID is required "
                 "for Envato purchases."
             ),
         }
+
+    def clean_gumroad_product_id(self):
+        return (self.cleaned_data.get("gumroad_product_id") or "").strip() or None
 
     def clean_current_version(self):
         value = self.cleaned_data["current_version"].strip()

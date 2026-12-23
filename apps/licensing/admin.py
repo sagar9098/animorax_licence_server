@@ -3,10 +3,12 @@ from django.contrib import admin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 from django.urls import path
+from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 
 from .models import (
+    LicenceExpiryReminder,
     LicenseActivation,
     LicenseAuditEvent,
     LicenseProduct,
@@ -20,6 +22,27 @@ from .models import (
 class SellingPlatformAdmin(admin.ModelAdmin):
     list_display = ("name", "code", "is_active")
     search_fields = ("name", "code")
+
+
+@admin.register(LicenceExpiryReminder)
+class LicenceExpiryReminderAdmin(admin.ModelAdmin):
+    list_display = ("purchase", "expiry_on", "scheduled_for", "status", "attempts", "last_attempt_at", "sent_at")
+    list_filter = ("status",)
+    search_fields = ("purchase__customer_email", "purchase__product__code")
+    readonly_fields = ("purchase", "expiry_on", "scheduled_for", "expires_at", "status", "attempts", "last_attempt_at", "sent_at", "created_at", "updated_at")
+    actions = None
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 class IssueLicenceForm(forms.Form):
@@ -45,6 +68,18 @@ class IssueLicenceForm(forms.Form):
         ),
         help_text="Optional support expiry in the server timezone.",
     )
+    expires_at = forms.DateTimeField(
+        required=False,
+        label="Licence expiry",
+        widget=forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"}),
+        help_text="Optional expiry in the server timezone (UTC). Blank uses the product validity, or no expiry if unset. Support expiry is separate.",
+    )
+
+    def clean_expires_at(self):
+        value = self.cleaned_data.get("expires_at")
+        if value and value <= timezone.now():
+            raise forms.ValidationError("Choose an expiry in the future.")
+        return value
 
 
 @admin.register(LicenseProduct)
@@ -112,6 +147,7 @@ class LicensePurchaseAdmin(admin.ModelAdmin):
         "platform",
         "customer_email",
         "is_revoked",
+        "licence_expiry",
     )
     exclude = ("encrypted_purchase_code", "purchase_code_hash")
     readonly_fields = (
@@ -120,8 +156,13 @@ class LicensePurchaseAdmin(admin.ModelAdmin):
         "product",
         "customer_email",
         "order_reference",
+        "provider_expires_at",
     )
     list_filter = ("verification_source", "is_revoked")
+
+    @admin.display(description="Licence expiry")
+    def licence_expiry(self, purchase):
+        return purchase.effective_expiry
 
 
 @admin.register(LicenseActivation)

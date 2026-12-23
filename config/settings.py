@@ -219,6 +219,16 @@ LICENSE_ED25519_PUBLIC_KEY = env("LICENSE_ED25519_PUBLIC_KEY")
 LICENSE_PURCHASE_ENCRYPTION_KEY = env("LICENSE_PURCHASE_ENCRYPTION_KEY")
 LICENSE_PURCHASE_HASH_KEY = env("LICENSE_PURCHASE_HASH_KEY")
 LICENCE_EMAIL_ENABLED = env("LICENCE_EMAIL_ENABLED", "false").lower() in {"true", "1", "yes"}
+LICENCE_EXPIRY_REMINDERS_ENABLED = env("LICENCE_EXPIRY_REMINDERS_ENABLED", "true").lower() in {"true", "1", "yes"}
+LICENCE_RENEWAL_URL = env("LICENCE_RENEWAL_URL")
+if LICENCE_RENEWAL_URL:
+    from django.core.exceptions import ValidationError
+    from django.core.validators import URLValidator
+
+    try:
+        URLValidator(schemes=["https"])(LICENCE_RENEWAL_URL)
+    except ValidationError as error:
+        raise ImproperlyConfigured("LICENCE_RENEWAL_URL must be a valid HTTPS URL.") from error
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = env("EMAIL_HOST")
 EMAIL_PORT = int(env("EMAIL_PORT", "587"))

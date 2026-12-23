@@ -7,6 +7,11 @@ from django.views.decorators.http import require_safe
 PAGES = frozenset(
     {
         "index",
+        "mobile-setup",
+        "firebase-mobile",
+        "android-publishing",
+        "ios-publishing",
+        "release-checklist",
         "installation",
         "installer-guide",
         "setup-key",

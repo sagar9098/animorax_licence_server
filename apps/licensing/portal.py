@@ -338,6 +338,10 @@ def home(request):
             "Envato product registered",
             LicenseProduct.objects.filter(is_active=True, envato_item_id__gt=0).exists(),
         ),
+        (
+            "Gumroad product configured (optional)",
+            LicenseProduct.objects.filter(is_active=True, gumroad_product_id__isnull=False).exclude(gumroad_product_id="").exists(),
+        ),
     ]
     return render(
         request,

@@ -13,6 +13,13 @@ class LicenseProduct(models.Model):
     envato_item_id = models.PositiveBigIntegerField(
         unique=True, null=True, blank=True, validators=(MinValueValidator(1),)
     )
+    gumroad_product_id = models.CharField(
+        max_length=128, unique=True, null=True, blank=True
+    )
+    licence_validity_days = models.PositiveIntegerField(
+        null=True, blank=True, validators=(MinValueValidator(1),),
+        help_text="New licences expire this many days after purchase. Blank means no author-set expiry.",
+    )
     current_version = models.CharField(max_length=32)
     maximum_production_activations = models.PositiveSmallIntegerField(
         default=1, validators=(MinValueValidator(1),)
@@ -40,6 +47,7 @@ class SellingPlatform(models.Model):
 class LicensePurchase(models.Model):
     class VerificationSource(models.TextChoices):
         ENVATO = "envato", "Envato purchase"
+        GUMROAD = "gumroad", "Gumroad verified purchase"
         OWNER_DEMO = "owner_demo", "Owner demo grant"
         ISSUED = "issued", "Author-issued licence"
 
@@ -63,6 +71,8 @@ class LicensePurchase(models.Model):
     )
     purchased_at = models.DateTimeField()
     supported_until = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    provider_expires_at = models.DateTimeField(null=True, blank=True, editable=False)
     is_revoked = models.BooleanField(default=False)
     last_verified_at = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -70,6 +80,11 @@ class LicensePurchase(models.Model):
 
     class Meta:
         ordering = ("-purchased_at",)
+
+    @property
+    def effective_expiry(self):
+        dates = [value for value in (self.expires_at, self.provider_expires_at) if value]
+        return min(dates) if dates else None
 
 
 class LicenceEmailDelivery(models.Model):
@@ -84,6 +99,27 @@ class LicenceEmailDelivery(models.Model):
     attempts = models.PositiveIntegerField(default=0)
     sent_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class LicenceExpiryReminder(models.Model):
+    purchase = models.ForeignKey(LicensePurchase, on_delete=models.PROTECT, related_name="expiry_reminders")
+    expiry_on = models.DateField()
+    scheduled_for = models.DateField()
+    expires_at = models.DateTimeField()
+    status = models.CharField(max_length=12, default="pending", choices=[
+        ("pending", "Pending"), ("sending", "Sending / outcome pending"),
+        ("sent", "Sent"), ("failed", "Rejected / retryable"),
+        ("uncertain", "Delivery uncertain / review needed"), ("cancelled", "Cancelled"),
+    ])
+    attempts = models.PositiveIntegerField(default=0)
+    last_attempt_at = models.DateTimeField(null=True, blank=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-scheduled_for",)
+        constraints = [models.UniqueConstraint(fields=("purchase", "expiry_on", "scheduled_for"), name="licence_expiry_reminder_unique")]
 
 
 class LicenseActivation(models.Model):

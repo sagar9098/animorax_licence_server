@@ -103,6 +103,7 @@ class ActivateLicenseView(PublicLicenseView):
                     "domain": activation.domain,
                     "environment": activation.environment,
                     "grace_expires_at": activation.grace_expires_at,
+                    "expires_at": activation.purchase.effective_expiry,
                 },
             },
             status=(status.HTTP_201_CREATED if created else status.HTTP_200_OK),
@@ -131,6 +132,7 @@ class ValidateLicenseView(PublicLicenseView):
                     "token": token,
                     "domain": activation.domain,
                     "grace_expires_at": activation.grace_expires_at,
+                    "expires_at": activation.purchase.effective_expiry,
                 },
             }
         )

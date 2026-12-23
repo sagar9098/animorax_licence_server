@@ -26,7 +26,9 @@ def deliver_licence(delivery_id):
         purchase = delivery.purchase
         delivery.attempts += 1
         try:
-            if not settings.LICENCE_EMAIL_ENABLED or purchase.is_revoked:
+            if not settings.LICENCE_EMAIL_ENABLED or purchase.is_revoked or (
+                purchase.effective_expiry and purchase.effective_expiry <= timezone.now()
+            ):
                 raise ValueError("Delivery is not enabled or the purchase is revoked.")
             context = {
                 "purchase": purchase,

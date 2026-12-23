@@ -1,0 +1,4 @@
+# Example for a Linux host; use the licence service environment and database.
+# Runs hourly. Delivery records deduplicate the 30/25/20/15/10/5/1/0-day notices.
+# Replace paths and configure SMTP before enabling. Do not run against a QA DB.
+0 * * * * /opt/animorax/license-server/.venv/bin/python /opt/animorax/license-server/manage.py send_licence_expiry_reminders --limit 200

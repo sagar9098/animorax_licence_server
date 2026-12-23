@@ -1,0 +1,18 @@
+Hello,
+
+Your {{ purchase.product.name }} licence {{ expiry_state }}.
+
+Licence expiry: {{ expiry|date:"c" }}
+{% if expired %}Your licence period has ended. Please renew to restore access.{% else %}Please renew before this time to avoid interruption.{% endif %} Support expiry is a separate date.
+{% if renewal_url %}
+Renewal information: {{ renewal_url }}
+{% else %}
+Please contact the seller to arrange renewal.
+{% endif %}
+If you have already renewed, refresh your licence from Admin > Licence & updates.
+An already-expired token may require activation again with your valid purchase key.
+
+Your licence key is intentionally not included in reminder emails.
+
+Warm regards,
+The {{ purchase.product.name }} team

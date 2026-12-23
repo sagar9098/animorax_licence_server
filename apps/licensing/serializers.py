@@ -6,6 +6,7 @@ from .models import (
     LicenseProduct,
     LicenseRelease,
 )
+from .purchase_codes import valid_purchase_code
 
 PURCHASE_CODE_PATTERN = (
     r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
@@ -16,20 +17,21 @@ class ActivateLicenseSerializer(serializers.Serializer):
     platform_code = serializers.SlugField(max_length=64, default="envato")
     product_code = serializers.SlugField(max_length=64)
     # Reject malformed codes locally instead of spending Envato API quota.
-    purchase_code = serializers.RegexField(
-        PURCHASE_CODE_PATTERN,
+    purchase_code = serializers.CharField(
         max_length=36,
         trim_whitespace=True,
         write_only=True,
-        error_messages={
-            "invalid": "Enter the purchase code from your CodeCanyon downloads page."
-        },
     )
     customer_email = serializers.EmailField()
     domain = serializers.CharField(max_length=253)
     installation_id = serializers.UUIDField()
     app_version = serializers.CharField(max_length=32)
     environment = serializers.ChoiceField(choices=LicenseActivation.Environment.choices)
+
+    def validate(self, attrs):
+        if not valid_purchase_code(attrs["purchase_code"], attrs["platform_code"]):
+            raise serializers.ValidationError({"purchase_code": "Enter a valid licence code for the selected purchase platform."})
+        return attrs
 
 
 class TokenBoundSerializer(serializers.Serializer):
@@ -56,6 +58,9 @@ class LicenseProductSerializer(serializers.ModelSerializer):
     envato_item_id = serializers.IntegerField(
         required=False, allow_null=True, min_value=1
     )
+
+    def validate_gumroad_product_id(self, value):
+        return (value or "").strip() or None
     class Meta:
         model = LicenseProduct
         fields = (
@@ -63,6 +68,8 @@ class LicenseProductSerializer(serializers.ModelSerializer):
             "code",
             "name",
             "envato_item_id",
+            "gumroad_product_id",
+            "licence_validity_days",
             "current_version",
             "maximum_production_activations",
             "is_active",
@@ -103,6 +110,7 @@ class LicenseReleaseSerializer(serializers.ModelSerializer):
 
 
 class LicenseActivationAdminSerializer(serializers.ModelSerializer):
+    expires_at = serializers.DateTimeField(source="purchase.effective_expiry", read_only=True)
     product_code = serializers.CharField(source="purchase.product.code", read_only=True)
     buyer_username = serializers.CharField(
         source="purchase.buyer_username", read_only=True
@@ -126,6 +134,7 @@ class LicenseActivationAdminSerializer(serializers.ModelSerializer):
             "activated_at",
             "last_validated_at",
             "grace_expires_at",
+            "expires_at",
             "deactivated_at",
         )
 

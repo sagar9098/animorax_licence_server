@@ -341,3 +341,17 @@ rules are preserved; this project does not claim domain-ownership proof or
 automatic recovery of an expired buyer token.
 
 Automatic OTA installation and native mobile applications are not included.
+
+## Buyer manual maintenance (22 December 2026)
+
+The canonical public manual is `apps/licensing/templates/licensing/documentation/`, with its route whitelist in `apps/licensing/documentation.py` and assets in `apps/licensing/static/licensing/documentation/assets/`. It now covers web deployment and separate Flutter customer/seller branding, signing, store publishing and Firebase/APNs. Keep author-only operations out of these public pages.
+
+Export the offline copy from the parent workspace using `backend/.venv/Scripts/python.exe packaging/sync_buyer_docs.py`; validate rendering with `packaging/check_buyer_doc_routes.py` and responsive content with `node packaging/verify_buyer_docs.mjs`. Run these scripts with their required Python/Node dependencies. Deploy the licence service and run `collectstatic --noinput` so new screenshots/config examples are served. No database migration is needed for this documentation change.
+
+## Official Gumroad verification
+
+See [Gumroad configuration and deployment](docs/gumroad-2026-12-23.md). Apply licensing migration 0006, configure the product?s exact Gumroad product_id and enable the `gumroad` selling platform. The official verification endpoint needs no Gumroad access token. Deploy the companion backend input update for native Gumroad keys and frontend receipt instructions. Existing author-issued and Envato purchases remain supported.
+
+## Expiry reminder emails
+
+See [automatic expiry reminders](docs/expiry-reminders-2026-12-23.md). Apply migration 0008, configure SMTP and run `python manage.py send_licence_expiry_reminders --limit 200` from an hourly scheduler. Days remaining: 30, 25, 20, 15, 10, 5, 1 and 0. `--dry-run` sends nothing. Production scheduling is separate from deploying the web process.
