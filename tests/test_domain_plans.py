@@ -259,6 +259,123 @@ class DomainPlanTests(TestCase):
         production.refresh_from_db()
         self.assertEqual(production.status, "active")
 
+    def test_release_without_download_keeps_version_notice(self):
+        from django.utils import timezone
+
+        from apps.licensing.models import LicenseRelease
+        from apps.licensing.services import check_release
+
+        activation, token, _ = self.activate()
+        LicenseRelease.objects.create(
+            product=self.product,
+            version="2.0.0",
+            target_platforms=["direct"],
+            published_at=timezone.now(),
+            requires_active_support=False,
+        )
+        release, signed = check_release(
+            token=token,
+            domain=activation.domain,
+            installation_id=activation.installation_id,
+            current_version="1.0.0",
+        )
+        self.assertEqual(release.version, "2.0.0")
+        self.assertIsNone(signed)
+        response = self.client.post(
+            "/api/v1/licences/releases/check/",
+            {
+                "token": token,
+                "domain": activation.domain,
+                "installation_id": str(activation.installation_id),
+                "current_version": "1.0.0",
+            },
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.json()["data"]["download_url"])
+        self.assertTrue(response.json()["data"]["update_available"])
+
+    def test_release_form_accepts_empty_url_and_hash_but_rejects_invalid_values(self):
+        from django.utils import timezone
+
+        from apps.licensing.portal_forms import ReleaseForm
+
+        data = {
+            "product": str(self.product.pk),
+            "version": "2.0.0",
+            "published_at": timezone.now().strftime("%Y-%m-%dT%H:%M"),
+            "is_active": True,
+        }
+        form = ReleaseForm(data=data)
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertIn('type="checkbox"', str(form["target_platforms"]))
+        targeted = ReleaseForm(data={**data, "target_platforms": ["direct"]})
+        self.assertTrue(targeted.is_valid(), targeted.errors)
+        saved = targeted.save()
+        saved.refresh_from_db()
+        self.assertEqual(saved.target_platforms, ["direct"])
+        self.assertFalse(ReleaseForm(data={**data, "sha256": "bad"}).is_valid())
+        self.assertFalse(
+            ReleaseForm(
+                data={**data, "download_url": "http://example.com/file.zip"}
+            ).is_valid()
+        )
+
+    def test_release_audience_follows_purchase_platform(self):
+        from django.utils import timezone
+
+        from apps.licensing.models import LicenseRelease
+        from apps.licensing.services import check_release
+
+        activation, token, _ = self.activate()
+        release = LicenseRelease.objects.create(
+            product=self.product,
+            version="9.0.0",
+            published_at=timezone.now(),
+            requires_active_support=False,
+            target_platforms=["envato"],
+        )
+        data = {
+            "token": token,
+            "domain": activation.domain,
+            "installation_id": activation.installation_id,
+            "current_version": "1.0.0",
+        }
+        self.assertEqual(check_release(**data), (None, None))
+        release.target_platforms = ["direct"]
+        release.save()
+        self.assertEqual(check_release(**data)[0].pk, release.pk)
+        release.target_platforms = []
+        release.save()
+        self.assertEqual(check_release(**data), (None, None))
+
+    def test_removed_platform_cannot_use_previously_issued_download_link(self):
+        from django.utils import timezone
+
+        from apps.licensing.models import LicenseRelease
+        from apps.licensing.services import check_release, resolve_download
+
+        activation, token, _ = self.activate()
+        release = LicenseRelease.objects.create(
+            product=self.product,
+            version="9.0.0",
+            published_at=timezone.now(),
+            requires_active_support=False,
+            target_platforms=["direct"],
+            download_url="https://example.com/update.zip",
+        )
+        _, signed = check_release(
+            token=token,
+            domain=activation.domain,
+            installation_id=activation.installation_id,
+            current_version="1.0.0",
+        )
+        self.assertTrue(signed)
+        release.target_platforms = ["envato"]
+        release.save()
+        with self.assertRaises(LicenseError):
+            resolve_download(signed)
+
 
 class ConcurrentDomainPlanTests(TransactionTestCase):
     setUp = IssuedLicenceTests.setUp

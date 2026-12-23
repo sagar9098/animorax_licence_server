@@ -40,3 +40,5 @@ html[data-theme="dark"],html[data-console-theme="dark"]{--console-bg:#101e25;--c
 @media(max-width:600px){.console-save-menu{width:220px;box-sizing:border-box;max-width:calc(100vw - 58px)}}
 
 .licence-admin .submit-row{flex-direction:row;overflow:visible}.licence-admin .submit-row .console-save-options{align-self:center}
+
+#id_target_platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:12px 0}#id_target_platforms label{display:flex;align-items:center;gap:10px;margin:0;font-weight:500}#id_target_platforms input[type=checkbox]{width:16px;height:16px;min-height:16px;padding:0;margin:0;flex:0 0 16px}

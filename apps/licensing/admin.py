@@ -212,6 +212,8 @@ class LicenseActivationAdmin(ConsoleModelAdmin):
 
 @admin.register(LicenseRelease)
 class LicenseReleaseAdmin(ConsoleModelAdmin):
+    from .portal_forms import ReleaseForm
+    form = ReleaseForm
     list_display = ("product", "version", "published_at", "is_active")
 
 

@@ -9,8 +9,8 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
-from apps.common.permissions import IsAdmin
 from apps.common.pagination import CataloguePageNumberPagination
+from apps.common.permissions import IsAdmin
 
 from .domains import request_ip
 from .exceptions import (
@@ -209,13 +209,13 @@ class ReleaseCheckView(PublicLicenseView):
             _license_error(error)
         data = {"update_available": bool(release)}
         if release:
-            path = reverse("licensing:release-download", kwargs={"signed": signed})
+            path = reverse("licensing:release-download", kwargs={"signed": signed}) if signed else None
             data.update(
                 {
                     "version": release.version,
                     "sha256": release.sha256,
                     "release_notes": release.release_notes,
-                    "download_url": request.build_absolute_uri(path),
+                    "download_url": request.build_absolute_uri(path) if path else None,
                 }
             )
         return Response({"status": "success", "data": data})

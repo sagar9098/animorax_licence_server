@@ -5,6 +5,7 @@ from .models import (
     LicenseAuditEvent,
     LicenseProduct,
     LicenseRelease,
+    SellingPlatform,
 )
 from .purchase_codes import valid_purchase_code
 
@@ -94,20 +95,27 @@ class LicenseReleaseSerializer(serializers.ModelSerializer):
             "download_url",
             "sha256",
             "release_notes",
+            "target_platforms",
             "requires_active_support",
             "published_at",
             "is_active",
         )
         read_only_fields = ("id",)
 
+    def validate_target_platforms(self, value):
+        allowed = {"envato", *SellingPlatform.objects.values_list("code", flat=True)}
+        if not isinstance(value, list) or any(not isinstance(code, str) or code not in allowed for code in value):
+            raise serializers.ValidationError("Select valid purchase platforms.")
+        return list(dict.fromkeys(value))
+
     def validate_download_url(self, value):
-        if not value.startswith("https://"):
+        if value and not value.startswith("https://"):
             raise serializers.ValidationError("Release downloads must use HTTPS.")
         return value
 
     def validate_sha256(self, value):
         clean = value.casefold()
-        if len(clean) != 64 or any(char not in "0123456789abcdef" for char in clean):
+        if clean and (len(clean) != 64 or any(char not in "0123456789abcdef" for char in clean)):
             raise serializers.ValidationError(
                 "Provide a lowercase 64-character SHA-256 digest."
             )

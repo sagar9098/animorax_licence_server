@@ -358,6 +358,8 @@ See [automatic expiry reminders](docs/expiry-reminders-2026-12-23.md). Apply mig
 
 ## Licence Console UI (1.1.1)
 
+Release notices can target individual purchase platforms using checkboxes. Enable a marketplace only after its version is approved. See [release audience configuration and migration notes](docs/created-files-2026-12-23-release-audience.md). Deployment requires migration 0011 and updated static assets; existing release audiences are preserved until edited.
+
 Domain plans: [1/3/10 domain limits and replacement policy](docs/domain-plans-2026-12-23.md). CodeCanyon remains single-domain. Deploy both services and apply licence-server migration 0009 before using per-purchase plans.
 
 The `/admin/` workspace now provides branded navigation, an overview dashboard, responsive forms and light/dark styling. Purchases, platforms, reminders, access management, database backups and mail status use consistent navigation. Native permissions and form actions remain in place. Run `collectstatic --noinput` when deploying these assets. See the [change and verification record](docs/created-files-2026-12-23-admin-console.md).

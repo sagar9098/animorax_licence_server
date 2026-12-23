@@ -196,9 +196,10 @@ class LicenseRelease(models.Model):
         LicenseProduct, on_delete=models.PROTECT, related_name="releases"
     )
     version = models.CharField(max_length=32)
-    download_url = models.URLField(max_length=500)
-    sha256 = models.CharField(max_length=64)
+    download_url = models.URLField(max_length=500, blank=True)
+    sha256 = models.CharField(max_length=64, blank=True)
     release_notes = models.TextField(blank=True)
+    target_platforms = models.JSONField(default=list, blank=True, help_text="Only selected purchase platforms receive this update. No selection means no buyers.")
     requires_active_support = models.BooleanField(default=True)
     published_at = models.DateTimeField()
     is_active = models.BooleanField(default=True)

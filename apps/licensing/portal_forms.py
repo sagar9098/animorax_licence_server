@@ -5,7 +5,7 @@ from django import forms
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm
 
-from .models import LicenseProduct, LicensePurchase, LicenseRelease
+from .models import LicenseProduct, LicensePurchase, LicenseRelease, SellingPlatform
 
 
 class AuthorAuthenticationForm(AuthenticationForm):
@@ -67,6 +67,17 @@ class ProductForm(forms.ModelForm):
 
 
 class ReleaseForm(forms.ModelForm):
+    target_platforms = forms.MultipleChoiceField(
+        required=False, widget=forms.CheckboxSelectMultiple,
+        label="Show update to buyers from",
+        help_text="Select only marketplaces that have approved this version. No selection means no buyers receive the update.",
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["target_platforms"].choices = [("envato", "CodeCanyon / Envato")] + list(SellingPlatform.objects.exclude(code="envato").values_list("code", "name"))
+
+
     class Meta:
         model = LicenseRelease
         fields = (
@@ -75,11 +86,12 @@ class ReleaseForm(forms.ModelForm):
             "download_url",
             "sha256",
             "release_notes",
+            "target_platforms",
             "requires_active_support",
             "published_at",
             "is_active",
         )
-        labels = {"sha256": "Package SHA-256", "download_url": "HTTPS download URL"}
+        labels = {"sha256": "Package SHA-256 (optional)", "download_url": "HTTPS download URL (optional)"}
         widgets = {
             "release_notes": forms.Textarea(attrs={"rows": 3}),
             "published_at": forms.DateTimeInput(
@@ -89,7 +101,7 @@ class ReleaseForm(forms.ModelForm):
 
     def clean_sha256(self):
         value = self.cleaned_data["sha256"].strip().lower()
-        if not re.fullmatch(r"[0-9a-f]{64}", value):
+        if value and not re.fullmatch(r"[0-9a-f]{64}", value):
             raise forms.ValidationError(
                 "Enter the package's 64-character SHA-256 hash."
             )

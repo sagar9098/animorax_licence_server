@@ -552,6 +552,11 @@ def refresh_support_window(purchase, *, verifier=None):
     return purchase
 
 
+def _release_for_purchase(release, purchase):
+    platform = "envato" if purchase.verification_source in {LicensePurchase.VerificationSource.ENVATO, LicensePurchase.VerificationSource.OWNER_DEMO} else (purchase.platform.code if purchase.platform_id else purchase.verification_source)
+    return platform in release.target_platforms and release.published_at <= timezone.now()
+
+
 def check_release(
     *,
     token,
@@ -576,6 +581,7 @@ def check_release(
         release
         for release in releases
         if _version_key(release.version) > _version_key(current_version)
+        and _release_for_purchase(release, activation.purchase)
     ]
     purchase = activation.purchase
     if newer and not any(_supported_for(purchase, item) for item in newer):
@@ -594,6 +600,8 @@ def check_release(
     )
     if not release:
         return None, None
+    if not release.download_url:
+        return release, None
     signed = signing.dumps(
         {
             "activation": str(activation.id),
@@ -630,6 +638,8 @@ def resolve_download(signed_value, *, ip=None):
     if (
         not activation
         or not release
+        or not release.download_url
+        or not _release_for_purchase(release, activation.purchase)
         or release.product_id != activation.purchase.product_id
     ):
         raise LicenseEntitlementError("The update is no longer available.")
