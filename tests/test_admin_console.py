@@ -24,6 +24,38 @@ class AdminConsoleTests(TestCase):
         )
         self.client.force_login(self.owner)
 
+    def test_secure_issue_form_preserves_csrf_referer_and_rejects_foreign_origin(self):
+        import re
+
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.owner)
+        url = reverse("admin:licensing_issue_purchase")
+        response = client.get(url, secure=True)
+        self.assertEqual(response["Referrer-Policy"], "same-origin")
+        token = re.search(
+            r'name="csrfmiddlewaretoken" value="([^"]+)"', response.content.decode()
+        ).group(1)
+        # Invalid form data avoids issuing an actual licence; passing CSRF reaches validation.
+        data = {"csrfmiddlewaretoken": token, "customer_email": "invalid"}
+        self.assertEqual(
+            client.post(
+                url, data, secure=True, HTTP_REFERER="https://testserver" + url
+            ).status_code,
+            200,
+        )
+        self.assertEqual(
+            client.post(
+                url, data, secure=True, HTTP_ORIGIN="https://foreign.example"
+            ).status_code,
+            403,
+        )
+        self.assertEqual(
+            client.post(
+                url, {}, secure=True, HTTP_REFERER="https://testserver" + url
+            ).status_code,
+            403,
+        )
+
     def test_dashboard_is_branded_and_complete(self):
         response = self.client.get(reverse("admin:index"))
         self.assertContains(response, "Your licence workspace")
@@ -154,17 +186,26 @@ class AdminConsoleTests(TestCase):
             ),
             "platforms": reverse("admin:licensing_sellingplatform_changelist"),
             "platform-add": reverse("admin:licensing_sellingplatform_add"),
-            "platform-edit": reverse("admin:licensing_sellingplatform_change", args=[self.platform.pk]),
-            "platform-delete": reverse("admin:licensing_sellingplatform_delete", args=[self.platform.pk]),
-            "platform-history": reverse("admin:licensing_sellingplatform_history", args=[self.platform.pk]),
+            "platform-edit": reverse(
+                "admin:licensing_sellingplatform_change", args=[self.platform.pk]
+            ),
+            "platform-delete": reverse(
+                "admin:licensing_sellingplatform_delete", args=[self.platform.pk]
+            ),
+            "platform-history": reverse(
+                "admin:licensing_sellingplatform_history", args=[self.platform.pk]
+            ),
             "product-add": reverse("admin:licensing_licenseproduct_add"),
-            "product-edit": reverse("admin:licensing_licenseproduct_change", args=[self.product.pk]),
+            "product-edit": reverse(
+                "admin:licensing_licenseproduct_change", args=[self.product.pk]
+            ),
             "release-add": reverse("admin:licensing_licenserelease_add"),
             "activation-add": reverse("admin:licensing_licenseactivation_add"),
             "group-add": reverse("admin:auth_group_add"),
             "user-add": reverse("admin:auth_user_add"),
             "password-change": reverse("admin:password_change"),
-            "platform-popup": reverse("admin:licensing_sellingplatform_add") + "?_popup=1",
+            "platform-popup": reverse("admin:licensing_sellingplatform_add")
+            + "?_popup=1",
             "reminders": reverse("admin:licensing_licenceexpiryreminder_changelist"),
             "users": reverse("admin:auth_user_changelist"),
             "user-edit": reverse("admin:auth_user_change", args=[self.owner.pk]),
