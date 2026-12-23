@@ -34,6 +34,20 @@ try{
    await page.goto('http://127.0.0.1:8773/'+name,{waitUntil:'load'});
    const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,heading:document.querySelector('h1,h2')?.textContent,theme:document.documentElement.dataset.consoleTheme,overflowItems:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,10).map(e=>({tag:e.tagName,id:e.id,classes:e.className,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right,min:getComputedStyle(e).minWidth}))}));
    if(layout.overflow||errors.length>before)failures.push({name,width,mode,...layout,errors:errors.slice(before)});
+   const options=page.locator('.console-save-options summary');
+   if(await options.count()){
+    await options.first().scrollIntoViewIfNeeded();
+    await options.first().click();
+    const menu=page.locator('.console-save-menu').first();
+    const box=await menu.boundingBox();
+    if(!box||box.x<0||box.x+box.width>width+1)failures.push({name,width,mode,error:'Save dropdown outside viewport',box});
+    const visibleMenu=await menu.evaluate(el=>{const b=el.getBoundingClientRect();const target=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return target&&el.contains(target)});
+    if(!visibleMenu)failures.push({name,width,mode,error:'Save dropdown is clipped or covered'});
+    const buttons=await page.locator('.submit-row').first().evaluate(el=>[...el.children].filter(e=>e.getBoundingClientRect().height>0).map(e=>({tag:e.tagName,x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,h:e.getBoundingClientRect().height})));
+    if(buttons.some(e=>e.h<40))failures.push({name,width,mode,error:'Action target too small',buttons});
+    if(name==='platform-add.html')await page.screenshot({path:path.join(root,`save-menu-${mode}-${width}.png`),animations:'disabled'});
+    await options.first().click();
+   }
    if(width===390&&await page.locator('[data-console-open]').count()){
     await page.getByRole('button',{name:'Open navigation'}).click();
     await page.waitForFunction(()=>document.getElementById('nav-sidebar').getBoundingClientRect().x>=-0.01);

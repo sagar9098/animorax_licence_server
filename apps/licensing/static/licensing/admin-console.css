@@ -23,3 +23,20 @@ html[data-theme="dark"],html[data-console-theme="dark"]{--console-bg:#101e25;--c
 .console-save-options{position:relative;flex:0 0 auto}.console-save-options summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:40px;padding:10px 14px;border:1px solid var(--console-line);border-radius:9px;font-size:12px;font-weight:600;cursor:pointer}.console-save-options summary::-webkit-details-marker{display:none}.console-save-menu{position:absolute;bottom:calc(100% + 10px);right:0;width:260px;max-width:calc(100vw - 64px);padding:10px;background:var(--console-surface);border:1px solid var(--console-line);border-radius:12px;box-shadow:0 12px 35px #0003;z-index:80}.licence-admin .submit-row .console-save-menu input{display:block;float:none;width:100%;margin:4px 0;text-align:left}.licence-admin .submit-row>input[type=submit]{width:auto;flex:0 1 auto;min-width:76px}.licence-admin .submit-row>a.deletelink{flex:0 0 auto;margin-left:auto;min-width:68px}
 
 .licence-admin.popup #main,.licence-admin.popup #main.shifted,.licence-admin.popup #footer{margin-left:0}.licence-admin.popup #main>.content{padding:24px}.licence-admin #change-history{width:100%;background:var(--console-surface);border:1px solid var(--console-line)}.licence-admin #change-history th,.licence-admin #change-history td{padding:14px;border-bottom:1px solid var(--console-line);overflow-wrap:anywhere}
+
+/* Keep native submit controls compact and aligned across Django breakpoints. */
+.licence-admin .submit-row{justify-content:flex-end;gap:10px;padding:14px 16px;min-height:70px;box-sizing:border-box}
+.licence-admin .submit-row>input[type=submit],.licence-admin .submit-row>.console-save-options,.licence-admin .submit-row>a{margin:0;float:none;flex:0 0 auto}
+.licence-admin .submit-row>input[type=submit]{order:2;min-height:42px}
+.licence-admin .submit-row>.console-save-options{order:1}
+.licence-admin .submit-row>a.deletelink{order:0;margin-right:auto;margin-left:0}
+.licence-admin .submit-row>a.closelink{order:0}
+.console-save-options summary{box-sizing:border-box;min-height:42px;line-height:20px;color:var(--console-ink);background:var(--console-surface);white-space:nowrap}
+.console-save-options summary:focus-visible{outline:2px solid var(--console-accent);outline-offset:3px}
+.console-save-options[open] summary{border-color:var(--console-accent);background:var(--console-soft)}
+.licence-admin .submit-row .console-save-menu input{min-height:42px;white-space:normal;height:auto;cursor:pointer}
+@media(max-width:600px){.licence-admin .submit-row{gap:8px;padding:12px}.licence-admin .submit-row>input[type=submit]{min-width:76px}.console-save-options summary{padding:10px 12px}.console-save-menu{right:0;max-width:calc(100vw - 58px)}}
+
+@media(max-width:600px){.console-save-menu{width:220px;box-sizing:border-box;max-width:calc(100vw - 58px)}}
+
+.licence-admin .submit-row{flex-direction:row;overflow:visible}.licence-admin .submit-row .console-save-options{align-self:center}

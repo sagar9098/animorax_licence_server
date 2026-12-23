@@ -31,3 +31,7 @@ Full database exports include the per-purchase plan automatically. Restore requi
 ## Local verification
 
 99 isolated licence-server tests passed, including concurrent activation for all three plans, old-token rejection, domain/installation mismatch, same-domain reinstall, transfer, buyer plan-input rejection and backup round-trip. The buyer backend lifecycle suite passed 18 tests; the final rejection/cache/client suite passed 5 tests. Synthetic admin fixtures passed 102 browser checks across three viewport sizes and light/dark modes. Licence-server migration 0009 was applied only to the guarded local `animorax_licensing` database. No production deployment, real buyer activation or external email delivery was performed.
+
+### Follow-up logical audit
+
+The expanded isolated suite passed 103 tests. Fixed renewal of disabled products; staging renewal without a matching active production domain; staging remaining active after explicit production deactivation; and production transfer to an already-active staging installation ID producing a database conflict. Transfers now return a safe entitlement error without changing the source activation. These fixes introduce no schema migration. Backup/restore, expiry, reminders and existing domain replacement regression tests remained green. Real provider credentials, production traffic and SMTP delivery were not exercised.

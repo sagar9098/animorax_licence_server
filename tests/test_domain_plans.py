@@ -194,6 +194,71 @@ class DomainPlanTests(TestCase):
             1,
         )
 
+    def test_disabled_product_cannot_renew_existing_activation(self):
+        activation, token, _ = self.activate()
+        self.product.is_active = False
+        self.product.save()
+        with self.assertRaises(LicenseError):
+            validate_license(
+                token=token,
+                domain=activation.domain,
+                installation_id=activation.installation_id,
+                app_version="1",
+            )
+
+    def test_deactivating_production_also_deactivates_staging(self):
+        from apps.licensing.services import deactivate_license
+
+        production, token, _ = self.activate()
+        staging, _, _ = self.activate(
+            domain="stage.example.com",
+            environment="staging",
+            installation_id=uuid.uuid4(),
+        )
+        deactivate_license(
+            token=token,
+            domain=production.domain,
+            installation_id=production.installation_id,
+        )
+        staging.refresh_from_db()
+        self.assertEqual(staging.status, "deactivated")
+
+    def test_orphaned_staging_cannot_renew_after_author_revocation(self):
+        production, _, _ = self.activate()
+        staging, token, _ = self.activate(
+            domain="stage.example.com",
+            environment="staging",
+            installation_id=uuid.uuid4(),
+        )
+        production.status = "revoked"
+        production.save()
+        with self.assertRaises(LicenseError):
+            validate_license(
+                token=token,
+                domain=staging.domain,
+                installation_id=staging.installation_id,
+                app_version="1",
+            )
+
+    def test_transfer_to_active_staging_returns_safe_error_and_keeps_production(self):
+        production, token, _ = self.activate()
+        staging, _, _ = self.activate(
+            domain="stage.example.com",
+            environment="staging",
+            installation_id=uuid.uuid4(),
+        )
+        with self.assertRaises(LicenseError):
+            transfer_license(
+                token=token,
+                domain=production.domain,
+                installation_id=production.installation_id,
+                new_domain="next.example.com",
+                new_installation_id=staging.installation_id,
+                app_version="1",
+            )
+        production.refresh_from_db()
+        self.assertEqual(production.status, "active")
+
 
 class ConcurrentDomainPlanTests(TransactionTestCase):
     setUp = IssuedLicenceTests.setUp

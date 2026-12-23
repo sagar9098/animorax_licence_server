@@ -340,6 +340,15 @@ def _active_activation(
     if not activation:
         raise LicenseTokenError("The license token is no longer active.")
     if not allow_disabled_demo:
+        if not activation.purchase.product.is_active:
+            raise LicenseEntitlementError("This product is disabled.")
+        if activation.environment == LicenseActivation.Environment.STAGING:
+            production_domains = activation.purchase.activations.filter(
+                status=LicenseActivation.Status.ACTIVE,
+                environment=LicenseActivation.Environment.PRODUCTION,
+            ).values_list("domain", flat=True)
+            if not any(_staging_domain_matches(activation.domain, value) for value in production_domains):
+                raise LicenseEntitlementError("This staging installation no longer has an active production domain.")
         require_active_demo(activation.purchase)
         if activation.purchase.platform_id and not activation.purchase.platform.is_active:
             raise LicenseEntitlementError("This purchase platform is disabled.")
@@ -431,6 +440,8 @@ def deactivate_license(*, token, domain, installation_id, ip=None):
     activation.status = LicenseActivation.Status.DEACTIVATED
     activation.deactivated_at = timezone.now()
     activation.save(update_fields=("status", "deactivated_at", "updated_at"))
+    if activation.environment == LicenseActivation.Environment.PRODUCTION:
+        _deactivate_staging(activation.purchase, activation.domain, activation.deactivated_at, ip=ip)
     _audit(LicenseAuditEvent.Action.DEACTIVATE, activation, ip)
     return activation
 
@@ -464,6 +475,8 @@ def transfer_license(
         raise LicenseEntitlementError("Only production activations can transfer.")
     normalized = normalize_domain(new_domain)
     new_installation_id = uuid.UUID(str(new_installation_id))
+    if old.purchase.activations.filter(installation_id=new_installation_id, status=LicenseActivation.Status.ACTIVE, environment=LicenseActivation.Environment.STAGING).exists():
+        raise LicenseEntitlementError("Deactivate the target staging installation before transferring production to it.")
     old.status = LicenseActivation.Status.TRANSFERRED
     old.deactivated_at = timezone.now()
     old.save(update_fields=("status", "deactivated_at", "updated_at"))
