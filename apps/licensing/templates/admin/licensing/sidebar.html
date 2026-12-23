@@ -1,0 +1,10 @@
+<button class="console-backdrop" type="button" data-console-close aria-label="Close navigation" hidden></button>
+<nav id="nav-sidebar" aria-label="Licence navigation" aria-expanded="true">
+  <a class="console-brand" href="{% url 'admin:index' %}"><span class="console-monogram">AX</span><span>AnimoraX<small>Licence Console</small></span></a>
+  <button type="button" class="console-close" data-console-close aria-label="Close navigation">×</button>
+  <label class="console-sr-only" for="nav-filter">Filter navigation</label><input id="nav-filter" class="console-sr-only" type="search" tabindex="-1" aria-hidden="true">
+  {% if user.is_superuser %}{% include "licensing/_owner_navigation.html" with admin_shell=True %}{% else %}
+  <a class="console-nav-link" href="{% url 'admin:index' %}">Overview</a>
+  {% for app in available_apps %}<span class="console-nav-label">{{ app.name }}</span>{% for model in app.models %}{% firstof model.admin_url model.add_url as destination %}<a class="console-nav-link" href="{{ destination }}">{% include "admin/licensing/icon.html" with icon=model.console_icon %}<span>{{ model.name }}</span></a>{% endfor %}{% endfor %}{% endif %}
+  <a class="console-nav-link" href="{% url 'documentation' %}">{% include "admin/licensing/icon.html" with icon="box" %}<span>Documentation</span></a><p class="console-nav-foot">Private administration<br>Keep purchase codes secure.</p>
+</nav>

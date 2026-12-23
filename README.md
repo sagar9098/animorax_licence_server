@@ -355,3 +355,9 @@ See [Gumroad configuration and deployment](docs/gumroad-2026-12-23.md). Apply li
 ## Expiry reminder emails
 
 See [automatic expiry reminders](docs/expiry-reminders-2026-12-23.md). Apply migration 0008, configure SMTP and run `python manage.py send_licence_expiry_reminders --limit 200` from an hourly scheduler. Days remaining: 30, 25, 20, 15, 10, 5, 1 and 0. `--dry-run` sends nothing. Production scheduling is separate from deploying the web process.
+
+## Licence Console UI (1.1.1)
+
+Domain plans: [1/3/10 domain limits and replacement policy](docs/domain-plans-2026-12-23.md). CodeCanyon remains single-domain. Deploy both services and apply licence-server migration 0009 before using per-purchase plans.
+
+The `/admin/` workspace now provides branded navigation, an overview dashboard, responsive forms and light/dark styling. Purchases, platforms, reminders, access management, database backups and mail status use consistent navigation. Native permissions and form actions remain in place. Run `collectstatic --noinput` when deploying these assets. See the [change and verification record](docs/created-files-2026-12-23-admin-console.md).

@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 
+from .admin_site import ConsoleModelAdmin
 from .models import (
     LicenceExpiryReminder,
     LicenseActivation,
@@ -19,13 +20,13 @@ from .models import (
 
 
 @admin.register(SellingPlatform)
-class SellingPlatformAdmin(admin.ModelAdmin):
+class SellingPlatformAdmin(ConsoleModelAdmin):
     list_display = ("name", "code", "is_active")
     search_fields = ("name", "code")
 
 
 @admin.register(LicenceExpiryReminder)
-class LicenceExpiryReminderAdmin(admin.ModelAdmin):
+class LicenceExpiryReminderAdmin(ConsoleModelAdmin):
     list_display = ("purchase", "expiry_on", "scheduled_for", "status", "attempts", "last_attempt_at", "sent_at")
     list_filter = ("status",)
     search_fields = ("purchase__customer_email", "purchase__product__code")
@@ -46,6 +47,11 @@ class LicenceExpiryReminderAdmin(admin.ModelAdmin):
 
 
 class IssueLicenceForm(forms.Form):
+    domain_limit = forms.TypedChoiceField(
+        choices=LicensePurchase.DOMAIN_PLANS, coerce=int, initial=1,
+        label="Domain plan",
+        help_text="At capacity, a new installation replaces the oldest active one. This does not limit customer login devices.",
+    )
     product = forms.ModelChoiceField(
         queryset=LicenseProduct.objects.filter(is_active=True)
     )
@@ -83,13 +89,30 @@ class IssueLicenceForm(forms.Form):
 
 
 @admin.register(LicenseProduct)
-class LicenseProductAdmin(admin.ModelAdmin):
+class LicenseProductAdmin(ConsoleModelAdmin):
     list_display = ("code", "name", "current_version", "is_active")
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super().get_form(request, obj, change, **kwargs)
+        if "maximum_production_activations" in form.base_fields:
+            form.base_fields["maximum_production_activations"] = forms.TypedChoiceField(
+                choices=LicensePurchase.DOMAIN_PLANS, coerce=int, initial=1,
+                label="Default domain plan (non-CodeCanyon)",
+                help_text="Used for new non-CodeCanyon purchases. CodeCanyon always allows one domain. Issued licences have a separate per-purchase plan.",
+            )
+        return form
 
 
 @admin.register(LicensePurchase)
-class LicensePurchaseAdmin(admin.ModelAdmin):
+class LicensePurchaseAdmin(ConsoleModelAdmin):
     change_list_template = "admin/licensing/purchase_list.html"
+    list_select_related = ("product", "platform")
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        if obj and obj.verification_source == LicensePurchase.VerificationSource.ENVATO:
+            return (*fields, "domain_limit")
+        return fields
 
     def get_urls(self):
         return [
@@ -143,6 +166,7 @@ class LicensePurchaseAdmin(admin.ModelAdmin):
         "buyer_username",
         "product",
         "license_type",
+        "domain_plan",
         "verification_source",
         "platform",
         "customer_email",
@@ -157,6 +181,7 @@ class LicensePurchaseAdmin(admin.ModelAdmin):
         "customer_email",
         "order_reference",
         "provider_expires_at",
+        "active_domain_usage",
     )
     list_filter = ("verification_source", "is_revoked")
 
@@ -164,9 +189,18 @@ class LicensePurchaseAdmin(admin.ModelAdmin):
     def licence_expiry(self, purchase):
         return purchase.effective_expiry
 
+    @admin.display(description="Domain plan")
+    def domain_plan(self, purchase):
+        return f"{purchase.effective_domain_limit} domain licence"
+
+    @admin.display(description="Active production installations")
+    def active_domain_usage(self, purchase):
+        used = purchase.activations.filter(status="active", environment="production").count()
+        return f"{used} / {purchase.effective_domain_limit} domains"
+
 
 @admin.register(LicenseActivation)
-class LicenseActivationAdmin(admin.ModelAdmin):
+class LicenseActivationAdmin(ConsoleModelAdmin):
     list_display = (
         "domain",
         "environment",
@@ -177,12 +211,12 @@ class LicenseActivationAdmin(admin.ModelAdmin):
 
 
 @admin.register(LicenseRelease)
-class LicenseReleaseAdmin(admin.ModelAdmin):
+class LicenseReleaseAdmin(ConsoleModelAdmin):
     list_display = ("product", "version", "published_at", "is_active")
 
 
 @admin.register(LicenseAuditEvent)
-class LicenseAuditEventAdmin(admin.ModelAdmin):
+class LicenseAuditEventAdmin(ConsoleModelAdmin):
     list_display = ("action", "domain", "safe_code", "created_at")
     readonly_fields = tuple(field.name for field in LicenseAuditEvent._meta.fields)
 

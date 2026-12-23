@@ -26,7 +26,7 @@ ALLOWED_HOSTS = env(
 if not DEBUG and ALLOWED_HOSTS == [""]:
     raise ImproperlyConfigured("Set the licence server's allowed hosts.")
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "apps.licensing.admin_site.LicenceAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -52,7 +52,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "apps" / "licensing" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

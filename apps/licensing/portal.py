@@ -37,7 +37,7 @@ def private_response(response):
     response["Cache-Control"] = "private, no-store"
     response["X-Robots-Tag"] = "noindex, nofollow"
     response["Content-Security-Policy"] = (
-        "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     )
     return response
 
@@ -330,12 +330,12 @@ def home(request):
         pass
     statuses = [
         ("Signing key", bool(settings.LICENSE_ED25519_PRIVATE_KEY and key)),
-        ("Envato author token", bool(settings.ENVATO_AUTHOR_TOKEN)),
+        ("Envato author token (Envato only)", bool(settings.ENVATO_AUTHOR_TOKEN)),
         ("Owner demo key (optional)", bool(settings.LICENSE_OWNER_DEMO_KEY)),
         ("Purchase encryption", bool(settings.LICENSE_PURCHASE_ENCRYPTION_KEY)),
         ("Stable purchase hash", bool(settings.LICENSE_PURCHASE_HASH_KEY)),
         (
-            "Envato product registered",
+            "Envato product registered (Envato only)",
             LicenseProduct.objects.filter(is_active=True, envato_item_id__gt=0).exists(),
         ),
         (

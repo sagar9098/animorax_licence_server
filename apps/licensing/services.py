@@ -166,6 +166,9 @@ def activate_license(
             "buyer_username": buyer_username,
             "customer_email": customer_email,
             "license_type": license_type,
+            "domain_limit": 1 if source == LicensePurchase.VerificationSource.ENVATO else (
+                product.maximum_production_activations if product.maximum_production_activations in (1, 3, 10) else 1
+            ),
             "verification_source": source,
             "purchased_at": purchased_at,
             "supported_until": supported_until,
@@ -213,6 +216,8 @@ def activate_license(
         )
     _require_unexpired(purchase)
     installation_id = uuid.UUID(str(installation_id))
+    if purchase.activations.filter(installation_id=installation_id, status=LicenseActivation.Status.ACTIVE).exclude(environment=environment).exists():
+        raise LicenseEntitlementError("Deactivate this installation before changing its environment.")
     existing = purchase.activations.filter(
         installation_id=installation_id,
         domain=normalized,
@@ -237,19 +242,7 @@ def activate_license(
         return existing, issue_license_token(existing), False
     active = purchase.activations.filter(status=LicenseActivation.Status.ACTIVE)
     if environment == LicenseActivation.Environment.PRODUCTION:
-        production_count = active.filter(environment=environment).count()
-        if production_count >= product.maximum_production_activations:
-            _audit(
-                LicenseAuditEvent.Action.REJECT,
-                ip=ip,
-                safe_code=safe_code,
-                domain=normalized,
-                installation_id=installation_id,
-                metadata={"reason": "activation_limit"},
-            )
-            raise LicenseEntitlementError(
-                "The production activation limit has been reached."
-            )
+        _make_room_for_activation(purchase, normalized, installation_id, ip=ip)
     else:
         production_domains = list(
             active.filter(
@@ -285,6 +278,33 @@ def activate_license(
         metadata={"verification_source": source},
     )
     return activation, issue_license_token(activation), True
+
+
+def _make_room_for_activation(purchase, domain, installation_id, *, ip=None):
+    """Called under the product/purchase transaction lock; one live install per domain."""
+    active = purchase.activations.filter(status=LicenseActivation.Status.ACTIVE)
+    production = list(active.filter(environment=LicenseActivation.Environment.PRODUCTION).order_by("activated_at", "pk"))
+    replaced = [row for row in production if row.domain == domain or row.installation_id == installation_id]
+    remaining = [row for row in production if row not in replaced]
+    overflow = max(0, len(remaining) - purchase.effective_domain_limit + 1)
+    replaced.extend(remaining[:overflow])
+    now = timezone.now()
+    for row in replaced:
+        row.status = LicenseActivation.Status.DEACTIVATED
+        row.deactivated_at = now
+        row.save(update_fields=("status", "deactivated_at", "updated_at"))
+        _audit(LicenseAuditEvent.Action.DEACTIVATE, row, ip, metadata={"reason": "replaced_by_new_activation", "replacement_domain": domain})
+        # A staging token must not outlive the production installation it belongs to.
+        _deactivate_staging(purchase, row.domain, now, ip=ip)
+
+
+def _deactivate_staging(purchase, production_domain, now, *, ip=None):
+    for staging in purchase.activations.filter(status=LicenseActivation.Status.ACTIVE, environment=LicenseActivation.Environment.STAGING):
+        if _staging_domain_matches(staging.domain, production_domain):
+            staging.status = LicenseActivation.Status.DEACTIVATED
+            staging.deactivated_at = now
+            staging.save(update_fields=("status", "deactivated_at", "updated_at"))
+            _audit(LicenseAuditEvent.Action.DEACTIVATE, staging, ip, metadata={"reason": "production_replaced"})
 
 
 def _staging_domain_matches(domain, production_domain):
@@ -352,10 +372,12 @@ def _require_unexpired(purchase):
 
 
 @transaction.atomic
-def issue_purchase(*, product, platform, customer_email, order_reference, actor, supported_until=None, expires_at=None):
+def issue_purchase(*, product, platform, customer_email, order_reference, actor, supported_until=None, expires_at=None, domain_limit=1):
     if settings.LICENSE_SERVER_ROLE != "author" or not actor.is_superuser or not product.is_active or not platform.is_active or platform.code == "envato":
         raise LicenseEntitlementError("Only an author may issue licences for an active non-Envato platform.")
     code = str(uuid.uuid4())
+    if domain_limit not in (1, 3, 10):
+        raise LicenseEntitlementError("Choose a 1, 3 or 10 domain licence.")
     now = timezone.now()
     if expires_at and expires_at <= now:
         raise LicenseEntitlementError("Choose an expiry in the future.")
@@ -365,6 +387,7 @@ def issue_purchase(*, product, platform, customer_email, order_reference, actor,
         product=product, platform=platform, customer_email=customer_email,
         order_reference=order_reference, purchase_code_hash=purchase_code_hash(code),
         encrypted_purchase_code=encrypt_purchase_code(code), license_type="Standard",
+        domain_limit=domain_limit,
         verification_source=LicensePurchase.VerificationSource.ISSUED,
         purchased_at=now, last_verified_at=now, supported_until=supported_until,
         expires_at=expires_at,
@@ -423,6 +446,14 @@ def transfer_license(
     app_version,
     ip=None,
 ):
+    # Use the same lock order as activation so concurrent transfers cannot exceed a plan.
+    locked_product = LicenseProduct.objects.select_for_update().filter(
+        purchases__activations__id=verify_license_token(
+            token, domain=normalize_domain(domain), installation_id=installation_id
+        )["sub"]
+    ).first()
+    if not locked_product:
+        raise LicenseTokenError("The license token is no longer active.")
     old, _ = _active_activation(
         token,
         domain=domain,
@@ -436,6 +467,8 @@ def transfer_license(
     old.status = LicenseActivation.Status.TRANSFERRED
     old.deactivated_at = timezone.now()
     old.save(update_fields=("status", "deactivated_at", "updated_at"))
+    _deactivate_staging(old.purchase, old.domain, old.deactivated_at, ip=ip)
+    _make_room_for_activation(old.purchase, normalized, new_installation_id, ip=ip)
     now = timezone.now()
     replacement = LicenseActivation.objects.create(
         purchase=old.purchase,

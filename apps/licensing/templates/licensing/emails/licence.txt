@@ -15,3 +15,6 @@ Licence expiry: {% if purchase.effective_expiry %}{{ purchase.effective_expiry|d
 
 Warm regards,
 The {{ purchase.product.name }} team
+
+Domain plan: {{ purchase.effective_domain_limit }} domain licence.
+At capacity, a new activation replaces the oldest active installation.

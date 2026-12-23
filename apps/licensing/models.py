@@ -45,6 +45,7 @@ class SellingPlatform(models.Model):
 
 
 class LicensePurchase(models.Model):
+    DOMAIN_PLANS = ((1, "1 domain licence"), (3, "3 domain licence"), (10, "10 domain licence"))
     class VerificationSource(models.TextChoices):
         ENVATO = "envato", "Envato purchase"
         GUMROAD = "gumroad", "Gumroad verified purchase"
@@ -64,6 +65,10 @@ class LicensePurchase(models.Model):
     buyer_username = models.CharField(max_length=160, blank=True)
     customer_email = models.EmailField()
     license_type = models.CharField(max_length=80)
+    domain_limit = models.PositiveSmallIntegerField(
+        default=1, choices=DOMAIN_PLANS,
+        help_text="Active production installations. At capacity, a new activation replaces the oldest. CodeCanyon always allows one.",
+    )
     verification_source = models.CharField(
         max_length=16,
         choices=VerificationSource.choices,
@@ -82,9 +87,23 @@ class LicensePurchase(models.Model):
         ordering = ("-purchased_at",)
 
     @property
+    def effective_domain_limit(self):
+        if self.verification_source == self.VerificationSource.ENVATO:
+            return 1
+        return self.domain_limit if self.domain_limit in (1, 3, 10) else 1
+
+    @property
     def effective_expiry(self):
         dates = [value for value in (self.expires_at, self.provider_expires_at) if value]
         return min(dates) if dates else None
+
+    def __str__(self):
+        return f"{self.product.name} - {self.customer_email}"
+
+    def clean(self):
+        super().clean()
+        if self.pk and self.activations.filter(status="active", environment="production").count() > self.effective_domain_limit:
+            raise ValidationError("Deactivate surplus production installations before reducing this domain plan.")
 
 
 class LicenceEmailDelivery(models.Model):
@@ -120,6 +139,9 @@ class LicenceExpiryReminder(models.Model):
     class Meta:
         ordering = ("-scheduled_for",)
         constraints = [models.UniqueConstraint(fields=("purchase", "expiry_on", "scheduled_for"), name="licence_expiry_reminder_unique")]
+
+    def __str__(self):
+        return f"{self.purchase.customer_email} - {self.scheduled_for}"
 
 
 class LicenseActivation(models.Model):

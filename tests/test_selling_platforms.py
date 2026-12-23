@@ -68,14 +68,16 @@ class IssuedLicenceTests(TestCase):
         activation, token, _created = activate_license(**self.data)
         self.assertEqual(activation.purchase_id, self.purchase.pk)
         self.assertTrue(token)
-        with self.assertRaises(LicenseError):
-            activate_license(
-                **{
-                    **self.data,
-                    "installation_id": uuid.uuid4(),
-                    "domain": "another.example",
-                }
-            )
+        replacement, _, _ = activate_license(
+            **{
+                **self.data,
+                "installation_id": uuid.uuid4(),
+                "domain": "another.example",
+            }
+        )
+        activation.refresh_from_db()
+        self.assertEqual(activation.status, "deactivated")
+        self.assertEqual(replacement.status, "active")
 
     def test_mismatched_details_rejected(self):
         for patch in [
@@ -177,6 +179,7 @@ class IssuedLicenceTests(TestCase):
                 "platform": self.platform.pk,
                 "customer_email": "new@example.com",
                 "order_reference": "order-2",
+                "domain_limit": "1",
             },
         )
         self.assertContains(response, "Successfully issued")

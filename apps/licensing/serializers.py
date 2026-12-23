@@ -61,6 +61,11 @@ class LicenseProductSerializer(serializers.ModelSerializer):
 
     def validate_gumroad_product_id(self, value):
         return (value or "").strip() or None
+
+    def validate_maximum_production_activations(self, value):
+        if value not in (1, 3, 10):
+            raise serializers.ValidationError("Choose a 1, 3 or 10 domain plan.")
+        return value
     class Meta:
         model = LicenseProduct
         fields = (

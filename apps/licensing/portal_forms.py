@@ -5,7 +5,7 @@ from django import forms
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm
 
-from .models import LicenseProduct, LicenseRelease
+from .models import LicenseProduct, LicensePurchase, LicenseRelease
 
 
 class AuthorAuthenticationForm(AuthenticationForm):
@@ -26,6 +26,12 @@ class AuthorAuthenticationForm(AuthenticationForm):
 
 
 class ProductForm(forms.ModelForm):
+    maximum_production_activations = forms.TypedChoiceField(
+        choices=LicensePurchase.DOMAIN_PLANS, coerce=int, initial=1,
+        label="Default domain plan (non-CodeCanyon)",
+        help_text="Used for new non-CodeCanyon purchases. Issued licences have their own plan. CodeCanyon always allows one domain.",
+    )
+
     class Meta:
         model = LicenseProduct
         fields = (

@@ -4,7 +4,7 @@ from django.apps import AppConfig
 class LicensingConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.licensing"
-    verbose_name = "CodeCanyon licensing"
+    verbose_name = "Licence management"
 
     def ready(self):
         from . import checks  # noqa: F401

@@ -71,6 +71,7 @@ class BackupTests(TransactionTestCase):
             platform=platform,
             customer_email="buyer@example.com",
             order_reference="order",
+            domain_limit=3,
             actor=self.owner,
         )
         import uuid
@@ -113,6 +114,7 @@ class BackupTests(TransactionTestCase):
         self.assertTrue(restored_owner.groups.filter(name="Original owners").exists())
         self.assertTrue(LicenseRelease.objects.filter(version="1").exists())
         purchase = LicensePurchase.objects.get(pk=self.purchase.pk)
+        self.assertEqual(purchase.domain_limit, 3)
         self.assertEqual(
             decrypt_purchase_code(purchase.encrypted_purchase_code), self.code
         )

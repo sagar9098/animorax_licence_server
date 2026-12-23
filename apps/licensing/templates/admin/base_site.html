@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}{% load static %}
+{% block title %}{{ title }} | AnimoraX Licence Console{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'licensing/admin-console.css' %}">{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'licensing/admin-console.js' %}" defer></script>{% endblock %}
+{% block bodyclass %}{{ block.super }} licence-admin{% endblock %}
+{% block header %}
+<header id="header" class="console-topbar">
+  <div class="console-topbar-start"><button class="console-menu" type="button" data-console-open aria-controls="nav-sidebar" aria-expanded="false" aria-label="Open navigation">{% include "admin/licensing/icon.html" with icon="menu" %}</button><a href="{% url 'admin:index' %}" class="console-header-brand">AnimoraX <span>Licence Console</span></a></div>
+  <div id="user-tools"><span class="console-account">{% firstof user.get_short_name user.get_username %}</span>{% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Password</a>{% endif %}{% include "admin/color_theme_toggle.html" %}<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div>
+</header>
+{% endblock %}
+{% block nav-sidebar %}{% include "admin/licensing/sidebar.html" %}{% endblock %}
+{% block footer %}<p class="console-footer">AnimoraX · Private licence workspace</p>{% endblock %}
